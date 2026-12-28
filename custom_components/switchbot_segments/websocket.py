@@ -15,10 +15,17 @@ import voluptuous as vol
 from homeassistant.components import websocket_api
 from homeassistant.core import HomeAssistant, callback
 from homeassistant.exceptions import HomeAssistantError
+from homeassistant.helpers.dispatcher import async_dispatcher_send
 
-from . import presets
+from . import api, presets
+from . import groups as g
 from . import protocol as p
-from .const import CONF_LIVE_DELAY_MS, DEFAULT_SEGMENT_COUNT, SNAPSHOT_BEFORE_PREVIEW
+from .const import (
+    CONF_LIVE_DELAY_MS,
+    SNAPSHOT_BEFORE_PREVIEW,
+    signal_colors_updated,
+    signal_groups_updated,
+)
 from .layout import Layout, LayoutError
 from .runtime import SegmentsRuntime, get_runtime, loaded_runtimes
 
@@ -41,6 +48,7 @@ LAYOUT_SCHEMA = vol.Schema(
 def async_register(hass: HomeAssistant) -> None:
     """WebSocket-Befehle registrieren."""
     for handler in (
+        api.ws_subscribe,
         ws_strips,
         ws_read,
         ws_save_layout,
@@ -51,16 +59,13 @@ def async_register(hass: HomeAssistant) -> None:
         ws_apply_preset,
         ws_delete_preset,
         ws_render_template,
+        ws_save_lights,
     ):
         websocket_api.async_register_command(hass, handler)
 
 
 def _segment_count(rt: SegmentsRuntime) -> int:
-    if rt.controller.status is not None:
-        return rt.controller.status.segment_count
-    if rt.store.layout is not None:
-        return rt.store.layout.segment_count
-    return DEFAULT_SEGMENT_COUNT
+    return rt.segment_count()
 
 
 def _strip_info(entry_id: str, title: str, rt: SegmentsRuntime) -> dict[str, Any]:
@@ -77,6 +82,11 @@ def _strip_info(entry_id: str, title: str, rt: SegmentsRuntime) -> dict[str, Any
         "presets": rt.store.presets,
         "active_preset": rt.active_preset(),
         "live_delay_ms": int(rt.options[CONF_LIVE_DELAY_MS]),
+        "lights": rt.store.lights.as_dict(),
+        # Automatische Abschnitte zum gespeicherten Layout (Ecke beim folgenden).
+        "sections": [
+            {"start": r.start, "end": r.stop - 1} for r in g.auto_sections(rt.layout())
+        ],
     }
 
 
@@ -115,7 +125,7 @@ def ws_strips(
 @websocket_api.websocket_command(
     {vol.Required("type"): f"{WS_PREFIX}/read", vol.Required("entry_id"): str}
 )
-@websocket_api.require_admin
+@api.require_control
 @websocket_api.async_response
 async def ws_read(
     hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict
@@ -144,6 +154,7 @@ async def ws_save_layout(
 
     async def _save() -> bool:
         await rt.store.async_set_layout(Layout.from_dict(msg["layout"]))
+        async_dispatcher_send(hass, signal_groups_updated(rt.entry_id))
         return True
 
     if await _guard(connection, msg["id"], _save()):
@@ -165,8 +176,10 @@ async def ws_preview_start(
         if backup is None:
             return
         rt.preview_backup = backup
+        rt.preview_was_off = rt.controller.is_on is False
         await rt.store.async_save_snapshot(SNAPSHOT_BEFORE_PREVIEW, backup)
     rt.preview_sessions += 1
+    async_dispatcher_send(hass, signal_colors_updated(rt.entry_id))
 
     @callback
     def _stop() -> None:
@@ -184,6 +197,8 @@ async def _async_end_preview(rt: SegmentsRuntime) -> None:
         return
     try:
         await rt.controller.async_apply(backup)
+        if rt.preview_was_off:
+            await rt.controller.async_turn_off()
     except (HomeAssistantError, p.ProtocolError):
         _LOGGER.exception(
             "Stand vor der Kalibrierung nicht wiederhergestellt -- Service "
@@ -235,7 +250,7 @@ HEX_COLOR = vol.All(str, vol.Match(r"^[0-9a-fA-F]{6}$"))
         vol.Required("colors"): [HEX_COLOR],
     }
 )
-@websocket_api.require_admin
+@api.require_control
 @websocket_api.async_response
 async def ws_apply_colors(
     hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict
@@ -279,7 +294,7 @@ async def ws_save_preset(
 @websocket_api.websocket_command(
     {vol.Required("type"): f"{WS_PREFIX}/apply_preset", **PRESET_COMMAND}
 )
-@websocket_api.require_admin
+@api.require_control
 @websocket_api.async_response
 async def ws_apply_preset(
     hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict
@@ -317,7 +332,7 @@ async def ws_delete_preset(
         vol.Optional("layout"): LAYOUT_SCHEMA,
     }
 )
-@websocket_api.require_admin
+@api.require_control
 @websocket_api.async_response
 async def ws_render_template(
     hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict
@@ -339,3 +354,41 @@ async def ws_render_template(
     colors = await _guard(connection, msg["id"], _render())
     if colors is not None:
         connection.send_result(msg["id"], {"colors": colors})
+
+
+@websocket_api.websocket_command(
+    {
+        vol.Required("type"): f"{WS_PREFIX}/save_lights",
+        vol.Required("entry_id"): str,
+        vol.Required("lights"): vol.Schema(
+            {
+                vol.Required("mode"): vol.In(g.MODES),
+                vol.Optional("names", default=dict): {str: str},
+                vol.Optional("groups", default=list): [
+                    vol.Schema(
+                        {
+                            vol.Optional("id"): vol.Any(None, str),
+                            vol.Required("name"): str,
+                            vol.Required("start"): vol.All(int, vol.Range(min=0)),
+                            vol.Required("end"): vol.All(int, vol.Range(min=0)),
+                        }
+                    )
+                ],
+            }
+        ),
+    }
+)
+@websocket_api.require_admin
+@websocket_api.async_response
+async def ws_save_lights(
+    hass: HomeAssistant, connection: websocket_api.ActiveConnection, msg: dict
+) -> None:
+    """Leuchten-Einstellung speichern; Leuchten werden sofort nachgezogen."""
+    rt = get_runtime(hass, msg["entry_id"])
+    try:
+        lights = g.LightsConfig.from_dict(msg["lights"])
+        await rt.async_set_lights(lights)
+    except g.GroupError as err:
+        connection.send_error(msg["id"], "invalid_lights", str(err))
+        return
+    connection.send_result(msg["id"], _info(hass, msg["entry_id"]))

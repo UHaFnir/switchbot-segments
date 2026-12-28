@@ -12,6 +12,28 @@ export interface Hass {
   language: string;
 }
 
+export type LightsMode = "off" | "auto" | "manual";
+
+/** Manuelle Gruppe; Segmente 0-basiert, `end` einschliesslich. Ohne `id` vergibt das Backend eine. */
+export interface LightGroup {
+  id?: string;
+  name: string;
+  start: number;
+  end: number;
+}
+
+export interface LightsConfig {
+  mode: LightsMode;
+  /** Namen automatischer Abschnitte, Schluessel = Abschnitt (0-basiert). */
+  names: Record<string, string>;
+  groups: LightGroup[];
+}
+
+export interface SegmentRange {
+  start: number;
+  end: number;
+}
+
 export interface StripInfo {
   entry_id: string;
   title: string;
@@ -23,6 +45,9 @@ export interface StripInfo {
   presets: Record<string, string[]>;
   active_preset: string | null;
   live_delay_ms?: number;
+  lights: LightsConfig;
+  /** Automatische Abschnitte zum gespeicherten Layout (Ecke beim folgenden Abschnitt). */
+  sections: SegmentRange[];
 }
 
 const P = "switchbot_segments";
@@ -59,3 +84,6 @@ export const renderTemplate = (hass: Hass, entryId: string, request: TemplateReq
     layout,
     ...request,
   });
+
+export const saveLights = (hass: Hass, entryId: string, lights: LightsConfig) =>
+  hass.connection.sendMessagePromise<StripInfo>({ type: `${P}/save_lights`, entry_id: entryId, lights });

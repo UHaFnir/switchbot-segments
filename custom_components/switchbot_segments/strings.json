@@ -103,6 +103,11 @@
       "preset": {
         "name": "Preset"
       }
+    },
+    "light": {
+      "section": {
+        "name": "Abschnitt {number}"
+      }
     }
   },
   "options": {

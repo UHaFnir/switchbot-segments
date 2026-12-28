@@ -25,11 +25,54 @@ class FakeStrip:
         self.colors = list(colors or [LILA] * 14 + [ORANGE] * 46)
         self.frames: list[str] = []
         self.fail_next = False
+        self.is_on = True
+        self.mode = 1
+        self.rgb = LILA
+        self.sequence = 0
+        self.parsed_data: dict[str, object] = {}
+        self.callbacks: list = []
 
     def _status(self) -> bytes:
+        on = 0x80 if self.is_on else 0x00
         return bytes(
-            [0x01, 0x80, 0x64, *LILA, 0x00, 0x11, 0x3A, 0x00, 0x01, len(self.colors)]
+            [0x01, on, 0x64, *self.rgb, 0, 0x11, 0x3A, 0, self.mode, len(self.colors)]
         )
+
+    def subscribe(self, callback):
+        self.callbacks.append(callback)
+        return lambda: self.callbacks.remove(callback)
+
+    def update(self) -> None:
+        """Status-Abfrage der Core-Integration (pySwitchbot `update()`)."""
+        r, g, b = self.rgb
+        self.parsed_data = {
+            "isOn": self.is_on,
+            "color_mode": self.mode,
+            "sequence_number": self.sequence,
+            "r": r,
+            "g": g,
+            "b": b,
+        }
+        for callback in list(self.callbacks):
+            callback()
+
+    def core_set(self, *, is_on: bool = True, mode: int | None = None, rgb=None):
+        """Aenderung ueber die Core-Leuchte."""
+        self.is_on = is_on
+        self.mode = mode or self.mode
+        self.rgb = rgb or self.rgb
+        self.sequence += 1
+        self.update()
+
+    async def turn_on(self) -> bool:
+        self.frames.append("on")
+        self.core_set(is_on=True)
+        return True
+
+    async def turn_off(self) -> bool:
+        self.frames.append("off")
+        self.core_set(is_on=False)
+        return True
 
     async def _send_command(self, frame: str) -> bytes | None:
         self.frames.append(frame)
@@ -50,6 +93,8 @@ class FakeStrip:
             rgb, n, indices = tuple(data[5:8]), data[8] & 0x7F, data[9:]
             if n > 8 or len(indices) != n:
                 return bytes.fromhex("015a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a")
+            assert self.is_on, "Segment-Befehl an ausgeschalteten Strip"
+            self.mode = 1
             for i in indices:
                 self.colors[i] = rgb
             return self._status()
@@ -110,7 +155,7 @@ async def strip_entry(hass: HomeAssistant, fake_strip: FakeStrip) -> MockConfigE
     """Geladener SwitchBot-Segments-Entry auf einem FakeStrip."""
     core = add_core_entry(hass, device=fake_strip)
     entry = MockConfigEntry(
-        domain=DOMAIN, title="Wohnzimmer", data={CONF_SWITCHBOT_ENTRY_ID: core.entry_id}
+        domain=DOMAIN, title="Strip", data={CONF_SWITCHBOT_ENTRY_ID: core.entry_id}
     )
     entry.add_to_hass(hass)
     assert await hass.config_entries.async_setup(entry.entry_id)

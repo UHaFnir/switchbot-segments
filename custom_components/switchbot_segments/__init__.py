@@ -51,6 +51,7 @@ async def async_setup_entry(hass: HomeAssistant, entry: SegmentsConfigEntry) -> 
     store = StripStore(hass, entry.entry_id)
     await store.async_load()
     entry.runtime_data = SegmentsRuntime(hass, entry.entry_id, core_id, store)
+    entry.async_on_unload(entry.runtime_data.async_watch_core())
     await hass.config_entries.async_forward_entry_setups(entry, PLATFORMS)
     return True
 

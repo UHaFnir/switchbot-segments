@@ -27,6 +27,8 @@ export class StripView extends LitElement {
   @property({ type: Number }) selected = -1;
   @property({ reflect: true }) mode: "layout" | "paint" | "view" = "layout";
   @property() tool: "brush" | "range" = "brush";
+  /** Fest markierter Bereich (z.B. ausgewaehlte Leuchte), 0-basiert einschliesslich. */
+  @property({ attribute: false }) highlight: { from: number; to: number } | null = null;
 
   private dragging = -1;
   private painting = false;
@@ -253,7 +255,9 @@ export class StripView extends LitElement {
   }
 
   private inRange(index: number): boolean {
-    if (this.anchor < 0 || this.rangeEnd < 0) return false;
+    if (this.anchor < 0 || this.rangeEnd < 0) {
+      return this.highlight !== null && index >= this.highlight.from && index <= this.highlight.to;
+    }
     return index >= Math.min(this.anchor, this.rangeEnd) && index <= Math.max(this.anchor, this.rangeEnd);
   }
 

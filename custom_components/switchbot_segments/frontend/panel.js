@@ -3,7 +3,7 @@
  * Copyright 2019 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const q = globalThis, nt = q.ShadowRoot && (q.ShadyCSS === void 0 || q.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, ot = Symbol(), pt = /* @__PURE__ */ new WeakMap();
+const F = globalThis, nt = F.ShadowRoot && (F.ShadyCSS === void 0 || F.ShadyCSS.nativeShadow) && "adoptedStyleSheets" in Document.prototype && "replace" in CSSStyleSheet.prototype, ot = Symbol(), pt = /* @__PURE__ */ new WeakMap();
 let Ct = class {
   constructor(t, i, s) {
     if (this._$cssResult$ = !0, s !== ot) throw Error("CSSResult is not constructable. Use `unsafeCSS` or `css` instead.");
@@ -29,10 +29,10 @@ const Nt = (e) => new Ct(typeof e == "string" ? e : e + "", void 0, ot), Y = (e,
     throw Error("Value passed to 'css' function must be a 'css' function result: " + o + ". Use 'unsafeCSS' to pass non-literal values, but take care to ensure page security.");
   })(r) + e[n + 1], e[0]);
   return new Ct(i, e, ot);
-}, Ut = (e, t) => {
+}, zt = (e, t) => {
   if (nt) e.adoptedStyleSheets = t.map((i) => i instanceof CSSStyleSheet ? i : i.styleSheet);
   else for (const i of t) {
-    const s = document.createElement("style"), r = q.litNonce;
+    const s = document.createElement("style"), r = F.litNonce;
     r !== void 0 && s.setAttribute("nonce", r), s.textContent = i.cssText, e.appendChild(s);
   }
 }, dt = nt ? (e) => e : (e) => e instanceof CSSStyleSheet ? ((t) => {
@@ -45,10 +45,10 @@ const Nt = (e) => new Ct(typeof e == "string" ? e : e + "", void 0, ot), Y = (e,
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const { is: Bt, defineProperty: It, getOwnPropertyDescriptor: Lt, getOwnPropertyNames: jt, getOwnPropertySymbols: Wt, getPrototypeOf: Vt } = Object, S = globalThis, ut = S.trustedTypes, qt = ut ? ut.emptyScript : "", J = S.reactiveElementPolyfillSupport, N = (e, t) => e, X = { toAttribute(e, t) {
+const { is: Bt, defineProperty: It, getOwnPropertyDescriptor: Ut, getOwnPropertyNames: jt, getOwnPropertySymbols: Wt, getPrototypeOf: Vt } = Object, C = globalThis, ut = C.trustedTypes, Ft = ut ? ut.emptyScript : "", J = C.reactiveElementPolyfillSupport, N = (e, t) => e, G = { toAttribute(e, t) {
   switch (t) {
     case Boolean:
-      e = e ? qt : null;
+      e = e ? Ft : null;
       break;
     case Object:
     case Array:
@@ -73,9 +73,9 @@ const { is: Bt, defineProperty: It, getOwnPropertyDescriptor: Lt, getOwnProperty
       }
   }
   return i;
-} }, at = (e, t) => !Bt(e, t), gt = { attribute: !0, type: String, converter: X, reflect: !1, useDefault: !1, hasChanged: at };
-Symbol.metadata ?? (Symbol.metadata = Symbol("metadata")), S.litPropertyMetadata ?? (S.litPropertyMetadata = /* @__PURE__ */ new WeakMap());
-let R = class extends HTMLElement {
+} }, at = (e, t) => !Bt(e, t), gt = { attribute: !0, type: String, converter: G, reflect: !1, useDefault: !1, hasChanged: at };
+Symbol.metadata ?? (Symbol.metadata = Symbol("metadata")), C.litPropertyMetadata ?? (C.litPropertyMetadata = /* @__PURE__ */ new WeakMap());
+let L = class extends HTMLElement {
   static addInitializer(t) {
     this._$Ei(), (this.l ?? (this.l = [])).push(t);
   }
@@ -89,7 +89,7 @@ let R = class extends HTMLElement {
     }
   }
   static getPropertyDescriptor(t, i, s) {
-    const { get: r, set: n } = Lt(this.prototype, t) ?? { get() {
+    const { get: r, set: n } = Ut(this.prototype, t) ?? { get() {
       return this[i];
     }, set(o) {
       this[i] = o;
@@ -159,7 +159,7 @@ let R = class extends HTMLElement {
   }
   createRenderRoot() {
     const t = this.shadowRoot ?? this.attachShadow(this.constructor.shadowRootOptions);
-    return Ut(t, this.constructor.elementStyles), t;
+    return zt(t, this.constructor.elementStyles), t;
   }
   connectedCallback() {
     var t;
@@ -184,7 +184,7 @@ let R = class extends HTMLElement {
     var n;
     const s = this.constructor.elementProperties.get(t), r = this.constructor._$Eu(t, s);
     if (r !== void 0 && s.reflect === !0) {
-      const o = (((n = s.converter) == null ? void 0 : n.toAttribute) !== void 0 ? s.converter : X).toAttribute(i, s.type);
+      const o = (((n = s.converter) == null ? void 0 : n.toAttribute) !== void 0 ? s.converter : G).toAttribute(i, s.type);
       this._$Em = t, o == null ? this.removeAttribute(r) : this.setAttribute(r, o), this._$Em = null;
     }
   }
@@ -192,10 +192,10 @@ let R = class extends HTMLElement {
     var n, o;
     const s = this.constructor, r = s._$Eh.get(t);
     if (r !== void 0 && this._$Em !== r) {
-      const a = s.getPropertyOptions(r), h = typeof a.converter == "function" ? { fromAttribute: a.converter } : ((n = a.converter) == null ? void 0 : n.fromAttribute) !== void 0 ? a.converter : X;
+      const a = s.getPropertyOptions(r), h = typeof a.converter == "function" ? { fromAttribute: a.converter } : ((n = a.converter) == null ? void 0 : n.fromAttribute) !== void 0 ? a.converter : G;
       this._$Em = r;
-      const l = h.fromAttribute(i, a.type);
-      this[r] = l ?? ((o = this._$Ej) == null ? void 0 : o.get(r)) ?? l, this._$Em = null;
+      const c = h.fromAttribute(i, a.type);
+      this[r] = c ?? ((o = this._$Ej) == null ? void 0 : o.get(r)) ?? c, this._$Em = null;
     }
   }
   requestUpdate(t, i, s, r = !1, n) {
@@ -278,59 +278,59 @@ let R = class extends HTMLElement {
   firstUpdated(t) {
   }
 };
-R.elementStyles = [], R.shadowRootOptions = { mode: "open" }, R[N("elementProperties")] = /* @__PURE__ */ new Map(), R[N("finalized")] = /* @__PURE__ */ new Map(), J == null || J({ ReactiveElement: R }), (S.reactiveElementVersions ?? (S.reactiveElementVersions = [])).push("2.1.2");
+L.elementStyles = [], L.shadowRootOptions = { mode: "open" }, L[N("elementProperties")] = /* @__PURE__ */ new Map(), L[N("finalized")] = /* @__PURE__ */ new Map(), J == null || J({ ReactiveElement: L }), (C.reactiveElementVersions ?? (C.reactiveElementVersions = [])).push("2.1.2");
 /**
  * @license
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const U = globalThis, ft = (e) => e, G = U.trustedTypes, mt = G ? G.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, Pt = "$lit$", A = `lit$${Math.random().toFixed(9).slice(2)}$`, Et = "?" + A, Ft = `<${Et}>`, T = document, B = () => T.createComment(""), I = (e) => e === null || typeof e != "object" && typeof e != "function", ht = Array.isArray, Xt = (e) => ht(e) || typeof (e == null ? void 0 : e[Symbol.iterator]) == "function", Q = `[ 	
-\f\r]`, z = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, bt = /-->/g, $t = />/g, E = RegExp(`>|${Q}(?:([^\\s"'>=/]+)(${Q}*=${Q}*(?:[^ 	
-\f\r"'\`<>=]|("|')|))|$)`, "g"), vt = /'/g, yt = /"/g, kt = /^(?:script|style|textarea|title)$/i, Mt = (e) => (t, ...i) => ({ _$litType$: e, strings: t, values: i }), c = Mt(1), D = Mt(2), O = Symbol.for("lit-noChange"), p = Symbol.for("lit-nothing"), xt = /* @__PURE__ */ new WeakMap(), k = T.createTreeWalker(T, 129);
+const z = globalThis, ft = (e) => e, X = z.trustedTypes, mt = X ? X.createPolicy("lit-html", { createHTML: (e) => e }) : void 0, Pt = "$lit$", S = `lit$${Math.random().toFixed(9).slice(2)}$`, kt = "?" + S, qt = `<${kt}>`, T = document, B = () => T.createComment(""), I = (e) => e === null || typeof e != "object" && typeof e != "function", ht = Array.isArray, Gt = (e) => ht(e) || typeof (e == null ? void 0 : e[Symbol.iterator]) == "function", Q = `[ 	
+\f\r]`, D = /<(?:(!--|\/[^a-zA-Z])|(\/?[a-zA-Z][^>\s]*)|(\/?$))/g, $t = /-->/g, bt = />/g, k = RegExp(`>|${Q}(?:([^\\s"'>=/]+)(${Q}*=${Q}*(?:[^ 	
+\f\r"'\`<>=]|("|')|))|$)`, "g"), vt = /'/g, yt = /"/g, Et = /^(?:script|style|textarea|title)$/i, Mt = (e) => (t, ...i) => ({ _$litType$: e, strings: t, values: i }), l = Mt(1), O = Mt(2), R = Symbol.for("lit-noChange"), p = Symbol.for("lit-nothing"), wt = /* @__PURE__ */ new WeakMap(), E = T.createTreeWalker(T, 129);
 function Tt(e, t) {
   if (!ht(e) || !e.hasOwnProperty("raw")) throw Error("invalid template strings array");
   return mt !== void 0 ? mt.createHTML(t) : t;
 }
-const Gt = (e, t) => {
+const Xt = (e, t) => {
   const i = e.length - 1, s = [];
-  let r, n = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = z;
+  let r, n = t === 2 ? "<svg>" : t === 3 ? "<math>" : "", o = D;
   for (let a = 0; a < i; a++) {
     const h = e[a];
-    let l, g, d = -1, w = 0;
-    for (; w < h.length && (o.lastIndex = w, g = o.exec(h), g !== null); ) w = o.lastIndex, o === z ? g[1] === "!--" ? o = bt : g[1] !== void 0 ? o = $t : g[2] !== void 0 ? (kt.test(g[2]) && (r = RegExp("</" + g[2], "g")), o = E) : g[3] !== void 0 && (o = E) : o === E ? g[0] === ">" ? (o = r ?? z, d = -1) : g[1] === void 0 ? d = -2 : (d = o.lastIndex - g[2].length, l = g[1], o = g[3] === void 0 ? E : g[3] === '"' ? yt : vt) : o === yt || o === vt ? o = E : o === bt || o === $t ? o = z : (o = E, r = void 0);
-    const _ = o === E && e[a + 1].startsWith("/>") ? " " : "";
-    n += o === z ? h + Ft : d >= 0 ? (s.push(l), h.slice(0, d) + Pt + h.slice(d) + A + _) : h + A + (d === -2 ? a : _);
+    let c, m, d = -1, x = 0;
+    for (; x < h.length && (o.lastIndex = x, m = o.exec(h), m !== null); ) x = o.lastIndex, o === D ? m[1] === "!--" ? o = $t : m[1] !== void 0 ? o = bt : m[2] !== void 0 ? (Et.test(m[2]) && (r = RegExp("</" + m[2], "g")), o = k) : m[3] !== void 0 && (o = k) : o === k ? m[0] === ">" ? (o = r ?? D, d = -1) : m[1] === void 0 ? d = -2 : (d = o.lastIndex - m[2].length, c = m[1], o = m[3] === void 0 ? k : m[3] === '"' ? yt : vt) : o === yt || o === vt ? o = k : o === $t || o === bt ? o = D : (o = k, r = void 0);
+    const A = o === k && e[a + 1].startsWith("/>") ? " " : "";
+    n += o === D ? h + qt : d >= 0 ? (s.push(c), h.slice(0, d) + Pt + h.slice(d) + S + A) : h + S + (d === -2 ? a : A);
   }
   return [Tt(e, n + (e[i] || "<?>") + (t === 2 ? "</svg>" : t === 3 ? "</math>" : "")), s];
 };
-class L {
+class U {
   constructor({ strings: t, _$litType$: i }, s) {
     let r;
     this.parts = [];
     let n = 0, o = 0;
-    const a = t.length - 1, h = this.parts, [l, g] = Gt(t, i);
-    if (this.el = L.createElement(l, s), k.currentNode = this.el.content, i === 2 || i === 3) {
+    const a = t.length - 1, h = this.parts, [c, m] = Xt(t, i);
+    if (this.el = U.createElement(c, s), E.currentNode = this.el.content, i === 2 || i === 3) {
       const d = this.el.content.firstChild;
       d.replaceWith(...d.childNodes);
     }
-    for (; (r = k.nextNode()) !== null && h.length < a; ) {
+    for (; (r = E.nextNode()) !== null && h.length < a; ) {
       if (r.nodeType === 1) {
         if (r.hasAttributes()) for (const d of r.getAttributeNames()) if (d.endsWith(Pt)) {
-          const w = g[o++], _ = r.getAttribute(d).split(A), V = /([.?@])?(.*)/.exec(w);
-          h.push({ type: 1, index: n, name: V[2], strings: _, ctor: V[1] === "." ? Kt : V[1] === "?" ? Zt : V[1] === "@" ? Jt : K }), r.removeAttribute(d);
-        } else d.startsWith(A) && (h.push({ type: 6, index: n }), r.removeAttribute(d));
-        if (kt.test(r.tagName)) {
-          const d = r.textContent.split(A), w = d.length - 1;
-          if (w > 0) {
-            r.textContent = G ? G.emptyScript : "";
-            for (let _ = 0; _ < w; _++) r.append(d[_], B()), k.nextNode(), h.push({ type: 2, index: ++n });
-            r.append(d[w], B());
+          const x = m[o++], A = r.getAttribute(d).split(S), V = /([.?@])?(.*)/.exec(x);
+          h.push({ type: 1, index: n, name: V[2], strings: A, ctor: V[1] === "." ? Kt : V[1] === "?" ? Zt : V[1] === "@" ? Jt : K }), r.removeAttribute(d);
+        } else d.startsWith(S) && (h.push({ type: 6, index: n }), r.removeAttribute(d));
+        if (Et.test(r.tagName)) {
+          const d = r.textContent.split(S), x = d.length - 1;
+          if (x > 0) {
+            r.textContent = X ? X.emptyScript : "";
+            for (let A = 0; A < x; A++) r.append(d[A], B()), E.nextNode(), h.push({ type: 2, index: ++n });
+            r.append(d[x], B());
           }
         }
-      } else if (r.nodeType === 8) if (r.data === Et) h.push({ type: 2, index: n });
+      } else if (r.nodeType === 8) if (r.data === kt) h.push({ type: 2, index: n });
       else {
         let d = -1;
-        for (; (d = r.data.indexOf(A, d + 1)) !== -1; ) h.push({ type: 7, index: n }), d += A.length - 1;
+        for (; (d = r.data.indexOf(S, d + 1)) !== -1; ) h.push({ type: 7, index: n }), d += S.length - 1;
       }
       n++;
     }
@@ -342,7 +342,7 @@ class L {
 }
 function H(e, t, i = e, s) {
   var o, a;
-  if (t === O) return t;
+  if (t === R) return t;
   let r = s !== void 0 ? (o = i._$Co) == null ? void 0 : o[s] : i._$Cl;
   const n = I(t) ? void 0 : t._$litDirective$;
   return (r == null ? void 0 : r.constructor) !== n && ((a = r == null ? void 0 : r._$AO) == null || a.call(r, !1), n === void 0 ? r = void 0 : (r = new n(e), r._$AT(e, i, s)), s !== void 0 ? (i._$Co ?? (i._$Co = []))[s] = r : i._$Cl = r), r !== void 0 && (t = H(e, r._$AS(e, t.values), r, s)), t;
@@ -359,16 +359,16 @@ class Yt {
   }
   u(t) {
     const { el: { content: i }, parts: s } = this._$AD, r = ((t == null ? void 0 : t.creationScope) ?? T).importNode(i, !0);
-    k.currentNode = r;
-    let n = k.nextNode(), o = 0, a = 0, h = s[0];
+    E.currentNode = r;
+    let n = E.nextNode(), o = 0, a = 0, h = s[0];
     for (; h !== void 0; ) {
       if (o === h.index) {
-        let l;
-        h.type === 2 ? l = new W(n, n.nextSibling, this, t) : h.type === 1 ? l = new h.ctor(n, h.name, h.strings, this, t) : h.type === 6 && (l = new Qt(n, this, t)), this._$AV.push(l), h = s[++a];
+        let c;
+        h.type === 2 ? c = new W(n, n.nextSibling, this, t) : h.type === 1 ? c = new h.ctor(n, h.name, h.strings, this, t) : h.type === 6 && (c = new Qt(n, this, t)), this._$AV.push(c), h = s[++a];
       }
-      o !== (h == null ? void 0 : h.index) && (n = k.nextNode(), o++);
+      o !== (h == null ? void 0 : h.index) && (n = E.nextNode(), o++);
     }
-    return k.currentNode = T, r;
+    return E.currentNode = T, r;
   }
   p(t) {
     let i = 0;
@@ -395,7 +395,7 @@ class W {
     return this._$AB;
   }
   _$AI(t, i = this) {
-    t = H(this, t, i), I(t) ? t === p || t == null || t === "" ? (this._$AH !== p && this._$AR(), this._$AH = p) : t !== this._$AH && t !== O && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : Xt(t) ? this.k(t) : this._(t);
+    t = H(this, t, i), I(t) ? t === p || t == null || t === "" ? (this._$AH !== p && this._$AR(), this._$AH = p) : t !== this._$AH && t !== R && this._(t) : t._$litType$ !== void 0 ? this.$(t) : t.nodeType !== void 0 ? this.T(t) : Gt(t) ? this.k(t) : this._(t);
   }
   O(t) {
     return this._$AA.parentNode.insertBefore(t, this._$AB);
@@ -408,7 +408,7 @@ class W {
   }
   $(t) {
     var n;
-    const { values: i, _$litType$: s } = t, r = typeof s == "number" ? this._$AC(t) : (s.el === void 0 && (s.el = L.createElement(Tt(s.h, s.h[0]), this.options)), s);
+    const { values: i, _$litType$: s } = t, r = typeof s == "number" ? this._$AC(t) : (s.el === void 0 && (s.el = U.createElement(Tt(s.h, s.h[0]), this.options)), s);
     if (((n = this._$AH) == null ? void 0 : n._$AD) === r) this._$AH.p(i);
     else {
       const o = new Yt(r, this), a = o.u(this.options);
@@ -416,8 +416,8 @@ class W {
     }
   }
   _$AC(t) {
-    let i = xt.get(t.strings);
-    return i === void 0 && xt.set(t.strings, i = new L(t)), i;
+    let i = wt.get(t.strings);
+    return i === void 0 && wt.set(t.strings, i = new U(t)), i;
   }
   k(t) {
     ht(this._$AH) || (this._$AH = [], this._$AR());
@@ -451,11 +451,11 @@ class K {
   _$AI(t, i = this, s, r) {
     const n = this.strings;
     let o = !1;
-    if (n === void 0) t = H(this, t, i, 0), o = !I(t) || t !== this._$AH && t !== O, o && (this._$AH = t);
+    if (n === void 0) t = H(this, t, i, 0), o = !I(t) || t !== this._$AH && t !== R, o && (this._$AH = t);
     else {
       const a = t;
-      let h, l;
-      for (t = n[0], h = 0; h < n.length - 1; h++) l = H(this, a[s + h], i, h), l === O && (l = this._$AH[h]), o || (o = !I(l) || l !== this._$AH[h]), l === p ? t = p : t !== p && (t += (l ?? "") + n[h + 1]), this._$AH[h] = l;
+      let h, c;
+      for (t = n[0], h = 0; h < n.length - 1; h++) c = H(this, a[s + h], i, h), c === R && (c = this._$AH[h]), o || (o = !I(c) || c !== this._$AH[h]), c === p ? t = p : t !== p && (t += (c ?? "") + n[h + 1]), this._$AH[h] = c;
     }
     o && !r && this.j(t);
   }
@@ -484,7 +484,7 @@ class Jt extends K {
     super(t, i, s, r, n), this.type = 5;
   }
   _$AI(t, i = this) {
-    if ((t = H(this, t, i, 0) ?? p) === O) return;
+    if ((t = H(this, t, i, 0) ?? p) === R) return;
     const s = this._$AH, r = t === p && s !== p || t.capture !== s.capture || t.once !== s.once || t.passive !== s.passive, n = t !== p && (s === p || r);
     r && this.element.removeEventListener(this.name, this, s), n && this.element.addEventListener(this.name, this, t), this._$AH = t;
   }
@@ -504,8 +504,8 @@ class Qt {
     H(this, t);
   }
 }
-const tt = U.litHtmlPolyfillSupport;
-tt == null || tt(L, W), (U.litHtmlVersions ?? (U.litHtmlVersions = [])).push("3.3.3");
+const tt = z.litHtmlPolyfillSupport;
+tt == null || tt(U, W), (z.litHtmlVersions ?? (z.litHtmlVersions = [])).push("3.3.3");
 const te = (e, t, i) => {
   const s = (i == null ? void 0 : i.renderBefore) ?? t;
   let r = s._$litPart$;
@@ -521,7 +521,7 @@ const te = (e, t, i) => {
  * SPDX-License-Identifier: BSD-3-Clause
  */
 const M = globalThis;
-class C extends R {
+class P extends L {
   constructor() {
     super(...arguments), this.renderOptions = { host: this }, this._$Do = void 0;
   }
@@ -543,13 +543,13 @@ class C extends R {
     super.disconnectedCallback(), (t = this._$Do) == null || t.setConnected(!1);
   }
   render() {
-    return O;
+    return R;
   }
 }
 var St;
-C._$litElement$ = !0, C.finalized = !0, (St = M.litElementHydrateSupport) == null || St.call(M, { LitElement: C });
+P._$litElement$ = !0, P.finalized = !0, (St = M.litElementHydrateSupport) == null || St.call(M, { LitElement: P });
 const et = M.litElementPolyfillSupport;
-et == null || et({ LitElement: C });
+et == null || et({ LitElement: P });
 (M.litElementVersions ?? (M.litElementVersions = [])).push("4.2.2");
 /**
  * @license
@@ -566,7 +566,7 @@ const Z = (e) => (t, i) => {
  * Copyright 2017 Google LLC
  * SPDX-License-Identifier: BSD-3-Clause
  */
-const ee = { attribute: !0, type: String, converter: X, reflect: !1, hasChanged: at }, ie = (e = ee, t, i) => {
+const ee = { attribute: !0, type: String, converter: G, reflect: !1, hasChanged: at }, ie = (e = ee, t, i) => {
   const { kind: s, metadata: r } = i;
   let n = globalThis.litPropertyMetadata.get(r);
   if (n === void 0 && globalThis.litPropertyMetadata.set(r, n = /* @__PURE__ */ new Map()), s === "setter" && ((e = Object.create(e)).wrapped = !0), n.set(i.name, e), s === "accessor") {
@@ -587,7 +587,7 @@ const ee = { attribute: !0, type: String, converter: X, reflect: !1, hasChanged:
   }
   throw Error("Unsupported decorator location: " + s);
 };
-function b(e) {
+function $(e) {
   return (t, i) => typeof i == "object" ? ie(e, t, i) : ((s, r, n) => {
     const o = r.hasOwnProperty(n);
     return r.constructor.createProperty(n, s), o ? Object.getOwnPropertyDescriptor(r, n) : void 0;
@@ -599,27 +599,27 @@ function b(e) {
  * SPDX-License-Identifier: BSD-3-Clause
  */
 function u(e) {
-  return b({ ...e, state: !0, attribute: !1 });
+  return $({ ...e, state: !0, attribute: !1 });
 }
-const P = "switchbot_segments", se = (e) => e.connection.sendMessagePromise({ type: `${P}/strips` }), re = (e, t) => e.connection.sendMessagePromise({ type: `${P}/read`, entry_id: t }), ne = (e, t, i) => e.connection.sendMessagePromise({ type: `${P}/save_layout`, entry_id: t, layout: i }), oe = (e, t) => e.connection.subscribeMessage(() => {
-}, { type: `${P}/preview/start`, entry_id: t }), ae = (e, t, i) => e.connection.sendMessagePromise({ type: `${P}/preview/update`, entry_id: t, layout: i }), he = (e, t, i) => e.connection.sendMessagePromise({ type: `${P}/apply_colors`, entry_id: t, colors: i }), lt = (e) => (t, i, s) => t.connection.sendMessagePromise({ type: `${P}/${e}_preset`, entry_id: i, name: s }), le = lt("save"), ce = lt("apply"), pe = lt("delete"), wt = (e, t, i, s) => e.connection.sendMessagePromise({
-  type: `${P}/render_template`,
+const _ = "switchbot_segments", se = (e) => e.connection.sendMessagePromise({ type: `${_}/strips` }), re = (e, t) => e.connection.sendMessagePromise({ type: `${_}/read`, entry_id: t }), ne = (e, t, i) => e.connection.sendMessagePromise({ type: `${_}/save_layout`, entry_id: t, layout: i }), oe = (e, t) => e.connection.subscribeMessage(() => {
+}, { type: `${_}/preview/start`, entry_id: t }), ae = (e, t, i) => e.connection.sendMessagePromise({ type: `${_}/preview/update`, entry_id: t, layout: i }), he = (e, t, i) => e.connection.sendMessagePromise({ type: `${_}/apply_colors`, entry_id: t, colors: i }), lt = (e) => (t, i, s) => t.connection.sendMessagePromise({ type: `${_}/${e}_preset`, entry_id: i, name: s }), le = lt("save"), ce = lt("apply"), pe = lt("delete"), xt = (e, t, i, s) => e.connection.sendMessagePromise({
+  type: `${_}/render_template`,
   entry_id: t,
   layout: s,
   ...i
-}), de = {
+}), de = (e, t, i) => e.connection.sendMessagePromise({ type: `${_}/save_lights`, entry_id: t, lights: i }), ue = {
   right: [1, 0],
   down: [0, 1],
   left: [-1, 0],
   up: [0, -1]
 }, _t = (e) => e === 0 ? 0 : e;
-function ue([e, t], i) {
+function ge([e, t], i) {
   const [s, r] = i === "right" ? [-t, e] : [t, -e];
   return [_t(s), _t(r)];
 }
 function it(e) {
   const t = new Map(e.corners.map((h) => [h.index, h.turn]));
-  let [i, s] = de[e.start_direction], r = 0, n = 0, o = 0;
+  let [i, s] = ue[e.start_direction], r = 0, n = 0, o = 0;
   const a = [];
   for (let h = 0; h < e.segment_count; h++) {
     a.push({
@@ -629,12 +629,12 @@ function it(e) {
       angle: Math.atan2(s, i) * 180 / Math.PI,
       section: o
     }), r += i, n += s;
-    const l = t.get(h);
-    l && ([i, s] = ue([i, s], l), o++);
+    const c = t.get(h);
+    c && ([i, s] = ge([i, s], c), o++);
   }
   return a;
 }
-function ge(e, t = 1.5) {
+function fe(e, t = 1.5) {
   const i = e.map((o) => o.x), s = e.map((o) => o.y), r = Math.min(...i) - t, n = Math.min(...s) - t;
   return {
     x: r,
@@ -651,11 +651,11 @@ function At(e, t, i, s = 0, r = e.length - 1) {
   }
   return n;
 }
-function Rt(e, t) {
+function Lt(e, t) {
   const i = t > 0 ? e.corners[t - 1].index + 1 : 1, s = t < e.corners.length - 1 ? e.corners[t + 1].index - 1 : e.segment_count - 2;
   return [i, s];
 }
-function fe(e, t = "right") {
+function me(e, t = "right") {
   const i = [0, ...e.corners.map((a) => a.index), e.segment_count - 1];
   let s = 0, r = 0;
   for (let a = 0; a < i.length - 1; a++) {
@@ -667,7 +667,7 @@ function fe(e, t = "right") {
   return { ...e, corners: o };
 }
 const st = { base: "ffc800", corner: "ff0000", start: "00ff00" };
-function me(e) {
+function $e(e) {
   const t = Array(e.segment_count).fill(st.base);
   for (const i of e.corners) t[i.index] = st.corner;
   return t[0] = st.start, t;
@@ -728,8 +728,22 @@ const be = {
   tplHint_gradient: "Verlauf durch die Palette über den ganzen Strip.",
   tplHint_section_gradient: "Derselbe Verlauf in jedem Abschnitt.",
   tplHint_mirror: "Außen die erste, zur Strip-Mitte hin die letzte Farbe – beide Seiten gleich.",
+  lightsTab: "Leuchten",
+  lightsHint: "Segment-Gruppen erscheinen in Home Assistant als eigene Leuchten – schaltbar in Dashboards, Szenen und Automationen, ohne den Editor.",
+  lightsOff: "Aus",
+  lightsAuto: "Automatik",
+  lightsManual: "Manuell",
+  lightsOffHint: "Keine Gruppen-Leuchten. Beim Speichern werden vorhandene entfernt.",
+  lightsAutoHint: "Eine Leuchte je Abschnitt zwischen den Ecken; das Ecksegment gehört zum folgenden Abschnitt.",
+  lightsManualHint: "Bereich im Strip ziehen oder Anfang und Ende antippen. Ist eine Leuchte ausgewählt, bekommt sie den neuen Bereich.",
+  section: "Abschnitt",
+  sectionsFromSaved: "Die Abschnitte folgen dem gespeicherten Layout – Layout erst speichern.",
+  addLight: "Als Leuchte hinzufügen",
+  lightName: "Name der Leuchte",
+  noLights: "Noch keine Leuchten.",
+  pickRange: "Erst einen Bereich im Strip wählen.",
   tplHint_corner_accent: "Erste Farbe als Grund, zweite an den Ecken."
-}, $e = {
+}, ve = {
   title: "Lightstrips",
   noStrips: "No strip set up yet. Settings → Devices & services → Add integration → SwitchBot Segments.",
   start: "Start direction",
@@ -785,12 +799,26 @@ const be = {
   tplHint_gradient: "Gradient through the palette along the whole strip.",
   tplHint_section_gradient: "The same gradient in every section.",
   tplHint_mirror: "First colour at the ends, last towards the middle – both sides alike.",
+  lightsTab: "Lights",
+  lightsHint: "Segment groups show up in Home Assistant as lights of their own – switchable from dashboards, scenes and automations, without the editor.",
+  lightsOff: "Off",
+  lightsAuto: "Automatic",
+  lightsManual: "Manual",
+  lightsOffHint: "No group lights. Saving removes existing ones.",
+  lightsAutoHint: "One light per section between the corners; the corner segment belongs to the following section.",
+  lightsManualHint: "Drag a range on the strip or tap start and end. If a light is selected, it gets the new range.",
+  section: "Section",
+  sectionsFromSaved: "Sections follow the saved layout – save the layout first.",
+  addLight: "Add as light",
+  lightName: "Light name",
+  noLights: "No lights yet.",
+  pickRange: "Pick a range on the strip first.",
   tplHint_corner_accent: "First colour as base, second at the corners."
-}, ve = (e) => {
-  const t = e != null && e.startsWith("de") ? be : $e;
+}, ye = (e) => {
+  const t = e != null && e.startsWith("de") ? be : ve;
   return (i) => t[i];
-}, ye = 8;
-function Ot(e, t) {
+}, we = 8;
+function Rt(e, t) {
   const i = Math.min(t.width / e.width, t.height / e.height);
   return {
     scale: i,
@@ -799,30 +827,30 @@ function Ot(e, t) {
   };
 }
 function Ht(e, t, i, s) {
-  const r = Ot(e, t);
+  const r = Rt(e, t);
   return {
     x: e.x + (i - t.left - r.offX) / r.scale,
     y: e.y + (s - t.top - r.offY) / r.scale
   };
 }
-function zt(e, t, i, s, r, n) {
-  const o = Math.min(ye, Math.max(1, i)), a = e.width / o, h = e.height / o, l = Ot({ width: a, height: h }, t);
-  let g = s.x - (r - t.left - l.offX) / l.scale, d = s.y - (n - t.top - l.offY) / l.scale;
-  return g = Math.min(e.x + e.width - a, Math.max(e.x, g)), d = Math.min(e.y + e.height - h, Math.max(e.y, d)), { x: g, y: d, width: a, height: h };
+function Dt(e, t, i, s, r, n) {
+  const o = Math.min(we, Math.max(1, i)), a = e.width / o, h = e.height / o, c = Rt({ width: a, height: h }, t);
+  let m = s.x - (r - t.left - c.offX) / c.scale, d = s.y - (n - t.top - c.offY) / c.scale;
+  return m = Math.min(e.x + e.width - a, Math.max(e.x, m)), d = Math.min(e.y + e.height - h, Math.max(e.y, d)), { x: m, y: d, width: a, height: h };
 }
-const F = (e, t) => e.width / t.width;
+const q = (e, t) => e.width / t.width;
 function xe(e, t, i, s, r, n) {
   const o = Ht(t, i, r, n);
-  return zt(e, i, F(e, t) * s, o, r, n);
+  return Dt(e, i, q(e, t) * s, o, r, n);
 }
-var we = Object.defineProperty, _e = Object.getOwnPropertyDescriptor, y = (e, t, i, s) => {
-  for (var r = s > 1 ? void 0 : s ? _e(t, i) : t, n = e.length - 1, o; n >= 0; n--)
+var _e = Object.defineProperty, Ae = Object.getOwnPropertyDescriptor, y = (e, t, i, s) => {
+  for (var r = s > 1 ? void 0 : s ? Ae(t, i) : t, n = e.length - 1, o; n >= 0; n--)
     (o = e[n]) && (r = (s ? o(t, i, r) : o(r)) || r);
-  return s && r && we(t, i, r), r;
+  return s && r && _e(t, i, r), r;
 };
-let $ = class extends C {
+let b = class extends P {
   constructor() {
-    super(...arguments), this.colors = null, this.selected = -1, this.mode = "layout", this.tool = "brush", this.dragging = -1, this.painting = !1, this.lastPainted = -1, this.anchor = -1, this.rangeEnd = -1, this.waitingTap = !1, this.pointerAt = -1, this.view = null, this.base = { x: 0, y: 0, width: 1, height: 1 }, this.touches = /* @__PURE__ */ new Map(), this.pinch = null, this.onTouchStart = (e) => {
+    super(...arguments), this.colors = null, this.selected = -1, this.mode = "layout", this.tool = "brush", this.highlight = null, this.dragging = -1, this.painting = !1, this.lastPainted = -1, this.anchor = -1, this.rangeEnd = -1, this.waitingTap = !1, this.pointerAt = -1, this.view = null, this.base = { x: 0, y: 0, width: 1, height: 1 }, this.touches = /* @__PURE__ */ new Map(), this.pinch = null, this.onTouchStart = (e) => {
       var s;
       if (e.touches.length >= 2) {
         e.preventDefault();
@@ -863,7 +891,7 @@ let $ = class extends C {
     s && this.setView(xe(this.base, this.view ?? this.base, s, e, t, i));
   }
   setView(e) {
-    this.view = F(this.base, e) <= 1.001 ? null : e;
+    this.view = q(this.base, e) <= 1.001 ? null : e;
   }
   startPinch() {
     this.painting && this.tool === "brush" && this.lastPainted >= 0 && this.dispatchEvent(new CustomEvent("paint-cancel")), this.painting = !1, this.dragging = -1, this.pointerAt = -1, this.clearRange();
@@ -873,14 +901,14 @@ let $ = class extends C {
     this.pinch = {
       p: Ht(s, e, (t.x + i.x) / 2, (t.y + i.y) / 2),
       d0: Math.hypot(t.x - i.x, t.y - i.y) || 1,
-      z0: F(this.base, s)
+      z0: q(this.base, s)
     };
   }
   movePinch() {
     const e = this.rect, [t, i] = [...this.touches.values()];
     if (!this.pinch || !e || !t || !i) return;
     const s = this.pinch.z0 * Math.hypot(t.x - i.x, t.y - i.y) / this.pinch.d0;
-    this.setView(zt(this.base, e, s, this.pinch.p, (t.x + i.x) / 2, (t.y + i.y) / 2));
+    this.setView(Dt(this.base, e, s, this.pinch.p, (t.x + i.x) / 2, (t.y + i.y) / 2));
   }
   firstUpdated() {
     const e = this.renderRoot.querySelector("svg");
@@ -928,7 +956,7 @@ let $ = class extends C {
     if (this.dragging < 0) return;
     const t = this.toSvgPoint(e);
     if (!t) return;
-    const [i, s] = Rt(this.layout, this.dragging), r = At(it(this.layout), t.x, t.y, i, s);
+    const [i, s] = Lt(this.layout, this.dragging), r = At(it(this.layout), t.x, t.y, i, s);
     if (r !== this.layout.corners[this.dragging].index) {
       const n = { corner: this.dragging, index: r };
       this.dispatchEvent(new CustomEvent("corner-move", { detail: n }));
@@ -949,19 +977,19 @@ let $ = class extends C {
   }
   renderBubble(e) {
     const t = e[this.pointerAt];
-    return t ? D`<g class="bubble" transform="translate(${t.x} ${t.y - 2})">
+    return t ? O`<g class="bubble" transform="translate(${t.x} ${t.y - 2})">
       <rect x="-1.1" y="-0.6" width="2.2" height="1.2" rx="0.4"></rect>
       <text>${t.index + 1}</text>
     </g>` : p;
   }
   inRange(e) {
-    return this.anchor < 0 || this.rangeEnd < 0 ? !1 : e >= Math.min(this.anchor, this.rangeEnd) && e <= Math.max(this.anchor, this.rangeEnd);
+    return this.anchor < 0 || this.rangeEnd < 0 ? this.highlight !== null && e >= this.highlight.from && e <= this.highlight.to : e >= Math.min(this.anchor, this.rangeEnd) && e <= Math.max(this.anchor, this.rangeEnd);
   }
   render() {
     const e = it(this.layout);
-    this.base = ge(e);
-    const t = this.view ?? this.base, i = F(this.base, t) >= 3 ? 5 : 10, s = new Map(this.layout.corners.map((r, n) => [r.index, n]));
-    return c`<div class="wrap"><svg
+    this.base = fe(e);
+    const t = this.view ?? this.base, i = q(this.base, t) >= 3 ? 5 : 10, s = new Map(this.layout.corners.map((r, n) => [r.index, n]));
+    return l`<div class="wrap"><svg
       viewBox="${t.x} ${t.y} ${t.width} ${t.height}"
       @pointerdown=${this.onSvgDown}
       @pointermove=${this.onMove}
@@ -971,23 +999,23 @@ let $ = class extends C {
       ${e.map(
       (r) => {
         var n;
-        return D`<rect class="seg ${this.inRange(r.index) ? "in-range" : ""}" x="-0.46" y="-0.34" width="0.92" height="0.68" rx="0.14"
+        return O`<rect class="seg ${this.inRange(r.index) ? "in-range" : ""}" x="-0.46" y="-0.34" width="0.92" height="0.68" rx="0.14"
           fill="${(n = this.colors) != null && n[r.index] ? `#${this.colors[r.index]}` : "var(--disabled-color, #bbb)"}"
           transform="translate(${r.x} ${r.y}) rotate(${r.angle})"><title>#${r.index + 1}</title></rect>`;
       }
     )}
-      ${e.filter((r) => r.index === 0 || (r.index + 1) % i === 0).map((r) => D`<text x="${r.x + 0.6}" y="${r.y - 0.6}">${r.index + 1}</text>`)}
+      ${e.filter((r) => r.index === 0 || (r.index + 1) % i === 0).map((r) => O`<text x="${r.x + 0.6}" y="${r.y - 0.6}">${r.index + 1}</text>`)}
       ${e.filter((r) => this.mode === "layout" && s.has(r.index)).map((r) => {
       const n = s.get(r.index);
-      return D`<circle class="handle ${n === this.selected ? "selected" : ""}" cx="${r.x}" cy="${r.y}" r="0.85"></circle>
+      return O`<circle class="handle ${n === this.selected ? "selected" : ""}" cx="${r.x}" cy="${r.y}" r="0.85"></circle>
             <circle class="hit" cx="${r.x}" cy="${r.y}" r="1.8" @pointerdown=${(o) => this.onDown(o, n)}></circle>`;
     })}
-      ${this.waitingTap && e[this.anchor] ? D`<circle class="anchor" cx="${e[this.anchor].x}" cy="${e[this.anchor].y}" r="0.8"></circle>` : p}
+      ${this.waitingTap && e[this.anchor] ? O`<circle class="anchor" cx="${e[this.anchor].x}" cy="${e[this.anchor].y}" r="0.8"></circle>` : p}
       ${this.renderBubble(e)}
     </svg></div>`;
   }
 };
-$.styles = Y`
+b.styles = Y`
     :host { display: block; }
     .wrap { position: relative; }
     /* pan-y: Wischen neben dem Strip scrollt die Seite; auf Segmenten/Griffen blockiert
@@ -1006,70 +1034,73 @@ $.styles = Y`
     text { font-size: 0.7px; fill: var(--secondary-text-color, #666); font-family: sans-serif; }
   `;
 y([
-  b({ attribute: !1 })
-], $.prototype, "layout", 2);
+  $({ attribute: !1 })
+], b.prototype, "layout", 2);
 y([
-  b({ attribute: !1 })
-], $.prototype, "colors", 2);
+  $({ attribute: !1 })
+], b.prototype, "colors", 2);
 y([
-  b({ type: Number })
-], $.prototype, "selected", 2);
+  $({ type: Number })
+], b.prototype, "selected", 2);
 y([
-  b({ reflect: !0 })
-], $.prototype, "mode", 2);
+  $({ reflect: !0 })
+], b.prototype, "mode", 2);
 y([
-  b()
-], $.prototype, "tool", 2);
+  $()
+], b.prototype, "tool", 2);
 y([
-  u()
-], $.prototype, "anchor", 2);
-y([
-  u()
-], $.prototype, "rangeEnd", 2);
+  $({ attribute: !1 })
+], b.prototype, "highlight", 2);
 y([
   u()
-], $.prototype, "pointerAt", 2);
+], b.prototype, "anchor", 2);
 y([
   u()
-], $.prototype, "view", 2);
-$ = y([
+], b.prototype, "rangeEnd", 2);
+y([
+  u()
+], b.prototype, "pointerAt", 2);
+y([
+  u()
+], b.prototype, "view", 2);
+b = y([
   Z("sbs-strip-view")
-], $);
-const rt = (e) => Math.round(Math.min(255, Math.max(0, e))).toString(16).padStart(2, "0"), Dt = (e, t, i) => rt(e) + rt(t) + rt(i);
-function Ae(e) {
+], b);
+const rt = (e) => Math.round(Math.min(255, Math.max(0, e))).toString(16).padStart(2, "0"), Ot = (e, t, i) => rt(e) + rt(t) + rt(i);
+function Se(e) {
   const t = parseInt(e, 16);
   return [t >> 16 & 255, t >> 8 & 255, t & 255];
 }
-function Se(e, t) {
+function Ce(e, t) {
   const i = (s) => {
     const r = (s + e / 60) % 6;
     return 255 * (1 - t * Math.max(0, Math.min(r, 4 - r, 1)));
   };
-  return Dt(i(5), i(3), i(1));
+  return Ot(i(5), i(3), i(1));
 }
-function Ce(e) {
-  const [t, i, s] = Ae(e).map((a) => a / 255), r = Math.max(t, i, s), n = r - Math.min(t, i, s);
+function Pe(e) {
+  const [t, i, s] = Se(e).map((a) => a / 255), r = Math.max(t, i, s), n = r - Math.min(t, i, s);
   if (r === 0 || n === 0) return { hue: 0, sat: 0 };
   let o;
   return r === t ? o = (i - s) / n % 6 : r === i ? o = (s - t) / n + 2 : o = (t - i) / n + 4, { hue: (o * 60 + 360) % 360, sat: n / r };
 }
-function Pe(e) {
-  const t = e / 100, i = t <= 66 ? 255 : 329.698727446 * (t - 60) ** -0.1332047592, s = t <= 66 ? 99.4708025861 * Math.log(t) - 161.1195681661 : 288.1221695283 * (t - 60) ** -0.0755148492, r = t >= 66 ? 255 : t <= 19 ? 0 : 138.5177312231 * Math.log(t - 10) - 305.0447927307, [n, o, a] = [i, s, r].map((l) => Math.min(255, Math.max(0, l))), h = 255 / Math.max(n, o, a);
-  return Dt(n * h, o * h, a * h);
+function ke(e) {
+  const t = e / 100, i = t <= 66 ? 255 : 329.698727446 * (t - 60) ** -0.1332047592, s = t <= 66 ? 99.4708025861 * Math.log(t) - 161.1195681661 : 288.1221695283 * (t - 60) ** -0.0755148492, r = t >= 66 ? 255 : t <= 19 ? 0 : 138.5177312231 * Math.log(t - 10) - 305.0447927307, [n, o, a] = [i, s, r].map((c) => Math.min(255, Math.max(0, c))), h = 255 / Math.max(n, o, a);
+  return Ot(n * h, o * h, a * h);
 }
-var Ee = Object.defineProperty, ke = Object.getOwnPropertyDescriptor, ct = (e, t, i, s) => {
-  for (var r = s > 1 ? void 0 : s ? ke(t, i) : t, n = e.length - 1, o; n >= 0; n--)
+var Ee = Object.defineProperty, Me = Object.getOwnPropertyDescriptor, ct = (e, t, i, s) => {
+  for (var r = s > 1 ? void 0 : s ? Me(t, i) : t, n = e.length - 1, o; n >= 0; n--)
     (o = e[n]) && (r = (s ? o(t, i, r) : o(r)) || r);
   return s && r && Ee(t, i, r), r;
 };
-const Me = [2200, 2700, 3e3, 4e3, 5e3, 6500];
-let j = class extends C {
+const Te = [2200, 2700, 3e3, 4e3, 5e3, 6500];
+let j = class extends P {
   constructor() {
     super(...arguments), this.value = "ff0000", this.whitesLabel = "", this.dragging = !1;
   }
   pick(e) {
     const t = e.currentTarget.getBoundingClientRect(), i = e.clientX - (t.left + t.width / 2), s = e.clientY - (t.top + t.height / 2), r = (Math.atan2(i, -s) * 180 / Math.PI + 360) % 360, n = Math.min(1, Math.hypot(i, s) / (t.width / 2));
-    this.emit(Se(r, n));
+    this.emit(Ce(r, n));
   }
   emit(e) {
     e !== this.value && this.dispatchEvent(new CustomEvent("color-change", { detail: e }));
@@ -1078,8 +1109,8 @@ let j = class extends C {
     this.dragging = !0, e.currentTarget.setPointerCapture(e.pointerId), this.pick(e);
   }
   render() {
-    const { hue: e, sat: t } = Ce(this.value), i = e * Math.PI / 180, s = 50 + 50 * t * Math.sin(i), r = 50 - 50 * t * Math.cos(i);
-    return c`
+    const { hue: e, sat: t } = Pe(this.value), i = e * Math.PI / 180, s = 50 + 50 * t * Math.sin(i), r = 50 - 50 * t * Math.cos(i);
+    return l`
       <div
         class="wheel"
         @pointerdown=${this.onDown}
@@ -1091,9 +1122,9 @@ let j = class extends C {
       </div>
       <h3>${this.whitesLabel}</h3>
       <div class="whites">
-        ${Me.map((n) => {
-      const o = Pe(n);
-      return c`<button class=${o === this.value ? "on" : ""} style="background:#${o}" @click=${() => this.emit(o)}>
+        ${Te.map((n) => {
+      const o = ke(n);
+      return l`<button class=${o === this.value ? "on" : ""} style="background:#${o}" @click=${() => this.emit(o)}>
             ${n} K
           </button>`;
     })}
@@ -1128,21 +1159,21 @@ j.styles = Y`
     .whites button.on { outline: 3px solid var(--primary-color); outline-offset: 1px; }
   `;
 ct([
-  b()
+  $()
 ], j.prototype, "value", 2);
 ct([
-  b({ attribute: !1 })
+  $({ attribute: !1 })
 ], j.prototype, "whitesLabel", 2);
 j = ct([
   Z("sbs-light-picker")
 ], j);
-var Te = Object.defineProperty, Re = Object.getOwnPropertyDescriptor, x = (e, t, i, s) => {
+var Le = Object.defineProperty, Re = Object.getOwnPropertyDescriptor, w = (e, t, i, s) => {
   for (var r = s > 1 ? void 0 : s ? Re(t, i) : t, n = e.length - 1, o; n >= 0; n--)
     (o = e[n]) && (r = (s ? o(t, i, r) : o(r)) || r);
-  return s && r && Te(t, i, r), r;
+  return s && r && Le(t, i, r), r;
 };
-const Oe = ["sections", "gradient", "section_gradient", "mirror", "corner_accent"], He = 4, ze = ["gradient", "section_gradient", "mirror"];
-let v = class extends C {
+const He = ["sections", "gradient", "section_gradient", "mirror", "corner_accent"], De = 4, Oe = ["gradient", "section_gradient", "mirror"];
+let v = class extends P {
   constructor() {
     super(...arguments), this.brush = "ff0000", this.disabled = !1, this.maxSteps = 60, this.previewing = !1, this.template = "sections", this.palette = ["ff0000", "0000ff"], this.steps = 6, this.accentWidth = 1;
   }
@@ -1160,27 +1191,27 @@ let v = class extends C {
   }
   render() {
     const e = this.t;
-    return c`
+    return l`
       <div class="row">
-        ${Oe.map(
-      (t) => c`<button class=${t === this.template ? "on" : ""} @click=${() => this.template = t}>${e(`tpl_${t}`)}</button>`
+        ${He.map(
+      (t) => l`<button class=${t === this.template ? "on" : ""} @click=${() => this.template = t}>${e(`tpl_${t}`)}</button>`
     )}
       </div>
       <p class="hint">${e(`tplHint_${this.template}`)}</p>
       <div class="row">
         ${this.palette.map(
-      (t, i) => c`<button class="chip" style="background:#${t}" title=${e("remove")}
+      (t, i) => l`<button class="chip" style="background:#${t}" title=${e("remove")}
             @click=${() => this.palette = this.palette.filter((s, r) => r !== i)}><span>✕</span></button>`
     )}
-        <button ?disabled=${this.palette.length >= He} @click=${() => this.palette = [...this.palette, this.brush]}>
+        <button ?disabled=${this.palette.length >= De} @click=${() => this.palette = [...this.palette, this.brush]}>
           + ${e("addBrush")}
         </button>
       </div>
-      ${ze.includes(this.template) ? c`<div class="row"><label>${e("steps")}
+      ${Oe.includes(this.template) ? l`<div class="row"><label>${e("steps")}
             <input type="range" min="2" max=${this.maxSteps} .value=${String(Math.min(this.steps, this.maxSteps))} @input=${(t) => this.steps = Number(t.target.value)} />
             ${this.steps}</label></div>
             <p class="hint">${e("stepsHint")}</p>` : p}
-      ${this.template === "corner_accent" ? c`<div class="row"><label>${e("accentWidth")}
+      ${this.template === "corner_accent" ? l`<div class="row"><label>${e("accentWidth")}
             <input type="range" min="0" max="8" .value=${String(this.accentWidth)} @input=${(t) => this.accentWidth = Number(t.target.value)} />
             ±${this.accentWidth}</label></div>` : p}
       <div class="row">
@@ -1213,58 +1244,58 @@ v.styles = Y`
     }
     .hint { color: var(--secondary-text-color); font-size: 14px; margin: 0; }
   `;
-x([
-  b({ attribute: !1 })
+w([
+  $({ attribute: !1 })
 ], v.prototype, "t", 2);
-x([
-  b()
+w([
+  $()
 ], v.prototype, "brush", 2);
-x([
-  b({ type: Boolean })
+w([
+  $({ type: Boolean })
 ], v.prototype, "disabled", 2);
-x([
-  b({ type: Number })
+w([
+  $({ type: Number })
 ], v.prototype, "maxSteps", 2);
-x([
-  b({ type: Boolean })
+w([
+  $({ type: Boolean })
 ], v.prototype, "previewing", 2);
-x([
+w([
   u()
 ], v.prototype, "template", 2);
-x([
+w([
   u()
 ], v.prototype, "palette", 2);
-x([
+w([
   u()
 ], v.prototype, "steps", 2);
-x([
+w([
   u()
 ], v.prototype, "accentWidth", 2);
-v = x([
+v = w([
   Z("sbs-template-picker")
 ], v);
-var De = Object.defineProperty, Ne = Object.getOwnPropertyDescriptor, m = (e, t, i, s) => {
-  for (var r = s > 1 ? void 0 : s ? Ne(t, i) : t, n = e.length - 1, o; n >= 0; n--)
+var Ne = Object.defineProperty, ze = Object.getOwnPropertyDescriptor, f = (e, t, i, s) => {
+  for (var r = s > 1 ? void 0 : s ? ze(t, i) : t, n = e.length - 1, o; n >= 0; n--)
     (o = e[n]) && (r = (s ? o(t, i, r) : o(r)) || r);
-  return s && r && De(t, i, r), r;
+  return s && r && Ne(t, i, r), r;
 };
-const Ue = [
+const Be = [
   ["up", "↑"],
   ["right", "→"],
   ["down", "↓"],
   ["left", "←"]
-], Be = 250, Ie = 12;
-let f = class extends C {
+], Ie = 250, Ue = 12;
+let g = class extends P {
   constructor() {
-    super(...arguments), this.narrow = !1, this.strips = [], this.selectedId = "", this.draft = null, this.dirty = !1, this.selectedCorner = -1, this.calibrating = !1, this.busy = !1, this.message = "", this.mode = "layout", this.paintColors = null, this.brush = "ff0000", this.presetName = "", this.confirmDelete = "", this.previewColors = null, this.tool = "brush", this.previewRequest = 0, this.stopPreview = null, this.previewRunning = Promise.resolve(), this.paintRunning = Promise.resolve(), this.loaded = !1, this.strokeBase = null;
+    super(...arguments), this.narrow = !1, this.strips = [], this.selectedId = "", this.draft = null, this.dirty = !1, this.selectedCorner = -1, this.calibrating = !1, this.busy = !1, this.message = "", this.mode = "layout", this.paintColors = null, this.brush = "ff0000", this.presetName = "", this.confirmDelete = "", this.previewColors = null, this.tool = "brush", this.lightsDraft = null, this.lightsDirty = !1, this.selectedLight = -1, this.pendingRange = null, this.newLightName = "", this.previewRequest = 0, this.stopPreview = null, this.previewRunning = Promise.resolve(), this.paintRunning = Promise.resolve(), this.loaded = !1, this.strokeBase = null, this.paintForced = !1;
   }
   get t() {
     var e;
-    return ve((e = this.hass) == null ? void 0 : e.language);
+    return ye((e = this.hass) == null ? void 0 : e.language);
   }
   get liveDelay() {
     var e;
-    return ((e = this.strip) == null ? void 0 : e.live_delay_ms) ?? Be;
+    return ((e = this.strip) == null ? void 0 : e.live_delay_ms) ?? Ie;
   }
   get strip() {
     return this.strips.find((e) => e.entry_id === this.selectedId);
@@ -1294,10 +1325,14 @@ let f = class extends C {
   /** `pickMode`: ohne gespeichertes Layout mit dem Layout beginnen, sonst mit den Farben. */
   select(e, t = !0) {
     var i;
-    this.endCalibration(), this.selectedId = e, t && (this.mode = this.strip && !this.strip.layout_saved ? "layout" : "paint"), this.draft = this.strip ? structuredClone(this.strip.layout) : null, this.dirty = !1, this.selectedCorner = -1, this.paintColors = (i = this.strip) != null && i.colors ? [...this.strip.colors] : null, this.confirmDelete = "", this.previewColors = null, this.mode === "paint" && this.ensureColors();
+    this.endCalibration(), this.selectedId = e, t && (this.mode = this.strip && !this.strip.layout_saved ? "layout" : "paint"), this.draft = this.strip ? structuredClone(this.strip.layout) : null, this.dirty = !1, this.selectedCorner = -1, this.paintColors = (i = this.strip) != null && i.colors ? [...this.strip.colors] : null, this.confirmDelete = "", this.previewColors = null, this.resetLights(), this.mode !== "layout" && this.ensureColors();
+  }
+  resetLights() {
+    this.lightsDraft = this.strip ? structuredClone(this.strip.lights) : null, this.lightsDirty = !1, this.selectedLight = -1, this.pendingRange = null;
   }
   async setMode(e) {
-    e !== this.mode && (e === "paint" ? await this.endCalibration() : await this.flushPaint(), this.previewColors = null, this.mode = e, e === "paint" && await this.ensureColors());
+    var t;
+    e !== this.mode && (e !== "layout" && await this.endCalibration(), e !== "paint" && await this.flushPaint(), this.previewColors = null, this.selectedLight = -1, this.pendingRange = null, (t = this.renderRoot.querySelector("sbs-strip-view")) == null || t.clearRange(), this.mode = e, e !== "layout" && await this.ensureColors());
   }
   /** Malen braucht den echten Farbstand -- notfalls vom Strip lesen. */
   async ensureColors() {
@@ -1312,7 +1347,7 @@ let f = class extends C {
     this.tool = e, (t = this.renderRoot.querySelector("sbs-strip-view")) == null || t.clearRange();
   }
   cancelStroke() {
-    this.strokeBase && this.setPaintColors(this.strokeBase), this.strokeBase = null;
+    this.strokeBase && this.setPaintColors(this.strokeBase, !1), this.strokeBase = null;
   }
   paint(e) {
     if (!this.paintColors || this.paintColors[e] === this.brush) return;
@@ -1323,16 +1358,16 @@ let f = class extends C {
   paintRange({ from: e, to: t }) {
     this.paintColors && this.setPaintColors(this.paintColors.map((i, s) => s >= e && s <= t ? this.brush : i));
   }
-  setPaintColors(e) {
-    this.paintColors = e, window.clearTimeout(this.paintTimer), this.paintTimer = window.setTimeout(() => this.sendPaint(), this.liveDelay);
+  setPaintColors(e, t = !0) {
+    this.paintColors = e, this.paintForced = t, window.clearTimeout(this.paintTimer), this.paintTimer = window.setTimeout(() => this.sendPaint(), this.liveDelay);
   }
   sendPaint() {
     return window.clearTimeout(this.paintTimer), this.paintRunning = this.paintRunning.then(async () => {
-      var s;
-      const e = this.paintColors, t = this.strip;
-      if (!e || !t || e.join() === ((s = t.colors) == null ? void 0 : s.join())) return;
+      var r;
+      const e = this.paintColors, t = this.strip, i = this.paintForced;
+      if (this.paintForced = !1, !e || !t || !i && e.join() === ((r = t.colors) == null ? void 0 : r.join())) return;
       await this.run(() => he(this.hass, t.entry_id, e)) && (this.strips = this.strips.map(
-        (r) => r.entry_id === t.entry_id ? { ...r, colors: e, active_preset: this.matchPreset(r, e) } : r
+        (n) => n.entry_id === t.entry_id ? { ...n, colors: e, active_preset: this.matchPreset(n, e) } : n
       ));
     }), this.paintRunning;
   }
@@ -1342,13 +1377,13 @@ let f = class extends C {
   /** Vorlage vom Backend berechnen lassen (mit dem Layout-Entwurf) und live uebernehmen. */
   async applyTemplate(e) {
     if (!this.draft) return;
-    const t = await this.run(() => wt(this.hass, this.selectedId, e, this.draft));
+    const t = await this.run(() => xt(this.hass, this.selectedId, e, this.draft));
     t && (this.previewColors = null, this.setPaintColors(t.colors), await this.sendPaint());
   }
   /** Vorlage nur berechnen und im Panel zeigen; spaete Antworten ueberholter Anfragen verwerfen. */
   async previewTemplate(e) {
     if (!this.draft) return;
-    const t = ++this.previewRequest, i = await wt(this.hass, this.selectedId, e, this.draft).catch((s) => {
+    const t = ++this.previewRequest, i = await xt(this.hass, this.selectedId, e, this.draft).catch((s) => {
       this.message = `${this.t("error")}: ${s.message ?? s}`;
     });
     i && t === this.previewRequest && (this.previewColors = i.colors);
@@ -1388,7 +1423,7 @@ let f = class extends C {
   }
   moveCorner(e, t) {
     if (!this.draft) return;
-    const [i, s] = Rt(this.draft, e), r = Math.min(s, Math.max(i, t)), n = this.draft.corners.map((o, a) => a === e ? { ...o, index: r } : o);
+    const [i, s] = Lt(this.draft, e), r = Math.min(s, Math.max(i, t)), n = this.draft.corners.map((o, a) => a === e ? { ...o, index: r } : o);
     this.selectedCorner = e, this.change({ ...this.draft, corners: n });
   }
   async save() {
@@ -1398,9 +1433,46 @@ let f = class extends C {
     const e = await this.run(() => re(this.hass, this.selectedId));
     e && this.replaceStrip(e);
   }
+  changeLights(e) {
+    this.lightsDraft = e, this.lightsDirty = !0;
+  }
+  /** Bereich aus dem Strip: ausgewaehlte manuelle Leuchte bekommt ihn, sonst neue Leuchte vormerken. */
+  pickLightRange(e) {
+    const t = this.lightsDraft;
+    if (!(!t || t.mode !== "manual")) {
+      if (this.selectedLight >= 0 && t.groups[this.selectedLight]) {
+        this.changeLights({
+          ...t,
+          groups: t.groups.map((i, s) => s === this.selectedLight ? { ...i, start: e.from, end: e.to } : i)
+        });
+        return;
+      }
+      this.pendingRange = e;
+    }
+  }
+  addLight() {
+    const e = this.lightsDraft, t = this.pendingRange, i = this.newLightName.trim();
+    !e || !t || !i || (this.changeLights({ ...e, groups: [...e.groups, { name: i, start: t.from, end: t.to }] }), this.pendingRange = null, this.newLightName = "");
+  }
+  async saveLights() {
+    const e = this.lightsDraft;
+    if (!e) return;
+    const t = await this.run(() => de(this.hass, this.selectedId, e));
+    t && (this.replaceStrip(t), this.resetLights(), this.message = this.t("saved"));
+  }
+  /** Markierung im Strip: ausgewaehlte Leuchte oder vorgemerkter Bereich. */
+  get lightHighlight() {
+    const e = this.lightsDraft;
+    if (this.mode !== "lights" || !e || !this.strip) return null;
+    if (this.selectedLight >= 0) {
+      const t = e.mode === "auto" ? this.strip.sections[this.selectedLight] : e.groups[this.selectedLight];
+      if (t) return { from: t.start, to: t.end };
+    }
+    return this.pendingRange;
+  }
   renderCorners(e) {
-    return c`${e.corners.map(
-      (t, i) => c`<div class="corner ${i === this.selectedCorner ? "selected" : ""}" @click=${() => this.selectedCorner = i}>
+    return l`${e.corners.map(
+      (t, i) => l`<div class="corner ${i === this.selectedCorner ? "selected" : ""}" @click=${() => this.selectedCorner = i}>
         <span>${this.t("corner")} ${i + 1}</span>
         <span class="row">
           <button @click=${() => this.moveCorner(i, t.index - 1)}>−</button>
@@ -1417,19 +1489,20 @@ let f = class extends C {
     )}`;
   }
   render() {
+    var i;
     const e = this.strip, t = this.draft;
-    return c`
+    return l`
       <div class="toolbar">
         <ha-menu-button .hass=${this.hass} .narrow=${this.narrow}></ha-menu-button>
         <span>${this.t("title")}</span>
       </div>
       <div class="content">
-        ${!e || !t ? c`<div class="card">${this.busy ? "…" : this.t("noStrips")}</div>` : c`
+        ${!e || !t ? l`<div class="card">${this.busy ? "…" : this.t("noStrips")}</div>` : l`
               <div class="card">
-                ${this.strips.length > 1 ? c`<div class="row" style="margin-bottom:8px">${this.strips.map(
-      (i) => c`<button class=${i.entry_id === this.selectedId ? "on" : ""} @click=${() => this.select(i.entry_id)}>${i.title}</button>`
-    )}</div>` : c`<h2 class="title">${e.title}</h2>`}
-                ${this.previewColors ? c`<div class="banner">
+                ${this.strips.length > 1 ? l`<div class="row" style="margin-bottom:8px">${this.strips.map(
+      (s) => l`<button class=${s.entry_id === this.selectedId ? "on" : ""} @click=${() => this.select(s.entry_id)}>${s.title}</button>`
+    )}</div>` : l`<h2 class="title">${e.title}</h2>`}
+                ${this.previewColors ? l`<div class="banner">
                       <span>${this.t("previewBanner")}</span>
                       <button class="primary" ?disabled=${this.busy} @click=${this.applyPreview}>${this.t("applyToStrip")}</button>
                       <button @click=${() => this.previewColors = null}>${this.t("endPreview")}</button>
@@ -1437,41 +1510,43 @@ let f = class extends C {
                 <sbs-strip-view
                   class=${this.previewColors ? "previewing" : ""}
                   .layout=${t}
-                  .colors=${this.previewColors ?? (this.mode === "paint" ? this.paintColors : this.calibrating ? me(t) : e.colors)}
+                  .colors=${this.previewColors ?? (this.mode !== "layout" ? this.paintColors ?? e.colors : this.calibrating ? $e(t) : e.colors)}
                   .selected=${this.selectedCorner}
-                  .mode=${this.previewColors ? "view" : this.mode}
-                  .tool=${this.tool}
-                  @segment-range=${(i) => this.paintRange(i.detail)}
+                  .mode=${this.previewColors ? "view" : this.mode === "lights" ? ((i = this.lightsDraft) == null ? void 0 : i.mode) === "manual" ? "paint" : "view" : this.mode}
+                  .tool=${this.mode === "lights" ? "range" : this.tool}
+                  .highlight=${this.lightHighlight}
+                  @segment-range=${(s) => this.mode === "lights" ? this.pickLightRange(s.detail) : this.paintRange(s.detail)}
                   @paint-end=${() => this.strokeBase = null}
                   @paint-cancel=${this.cancelStroke}
-                  @segment-paint=${(i) => this.paint(i.detail)}
-                  @corner-select=${(i) => this.selectedCorner = i.detail}
-                  @corner-move=${(i) => this.moveCorner(i.detail.corner, i.detail.index)}
+                  @segment-paint=${(s) => this.paint(s.detail)}
+                  @corner-select=${(s) => this.selectedCorner = s.detail}
+                  @corner-move=${(s) => this.moveCorner(s.detail.corner, s.detail.index)}
                 ></sbs-strip-view>
                 <div class="row">
-                  ${this.mode === "paint" && !this.previewColors ? c`<div class="segmented">
+                  ${this.mode === "paint" && !this.previewColors ? l`<div class="segmented">
                         <button class=${this.tool === "brush" ? "on" : ""} @click=${() => this.setTool("brush")}>✎\uFE0E ${this.t("toolBrush")}</button>
                         <button class=${this.tool === "range" ? "on" : ""} @click=${() => this.setTool("range")}>↔\uFE0E ${this.t("toolRange")}</button>
                       </div>` : p}
                   <button class="icon" title=${this.t("read")} aria-label=${this.t("read")} @click=${this.readColors} ?disabled=${this.busy || this.calibrating}>⟳\uFE0E</button>
                   <span class="status">${this.message || (this.dirty ? this.t("unsaved") : p)}</span>
                 </div>
-                ${this.mode === "paint" && this.tool === "range" && !this.previewColors ? c`<p class="hint small">${this.t("rangeHint")}</p>` : p}
+                ${this.mode === "paint" && this.tool === "range" && !this.previewColors ? l`<p class="hint small">${this.t("rangeHint")}</p>` : p}
               </div>
               <div class="card">
                 <div class="tabs">
                   <button class=${this.mode === "paint" ? "on" : ""} @click=${() => this.setMode("paint")}>${this.t("paintTab")}</button>
                   <button class=${this.mode === "layout" ? "on" : ""} @click=${() => this.setMode("layout")}>${this.t("layoutTab")}</button>
+                  <button class=${this.mode === "lights" ? "on" : ""} @click=${() => this.setMode("lights")}>${this.t("lightsTab")}</button>
                 </div>
-                ${this.mode === "paint" ? this.renderPaint(e) : this.renderLayout(t)}
+                ${this.mode === "paint" ? this.renderPaint(e) : this.mode === "lights" ? this.renderLights(e) : this.renderLayout(t)}
               </div>
             `}
       </div>
     `;
   }
   renderPaint(e) {
-    const t = [...new Set(this.paintColors ?? [])].slice(0, Ie), i = Object.keys(e.presets).sort();
-    return c`
+    const t = [...new Set(this.paintColors ?? [])].slice(0, Ue), i = Object.keys(e.presets).sort();
+    return l`
       <section class="group">
         <h2>${this.t("brush")}</h2>
         <p class="hint">${this.t("brushHint")}</p>
@@ -1484,25 +1559,25 @@ let f = class extends C {
           <span class="swatch current" style="background:#${this.brush}"></span>
           <button ?disabled=${!this.paintColors} @click=${() => this.setPaintColors(this.paintColors.map(() => this.brush))}>${this.t("fillAll")}</button>
         </div>
-        ${t.length ? c`<h3>${this.t("onStrip")}</h3>
+        ${t.length ? l`<h3>${this.t("onStrip")}</h3>
               <div class="swatches">
                 ${t.map(
-      (s) => c`<button class="swatch ${s === this.brush ? "on" : ""}" style="background:#${s}" title="#${s}" @click=${() => this.brush = s}></button>`
+      (s) => l`<button class="swatch ${s === this.brush ? "on" : ""}" style="background:#${s}" title="#${s}" @click=${() => this.brush = s}></button>`
     )}
               </div>` : p}
       </section>
       <section class="group">
         <h2>${this.t("presets")}</h2>
-        ${i.length ? p : c`<p class="hint">${this.t("noPresets")}</p>`}
+        ${i.length ? p : l`<p class="hint">${this.t("noPresets")}</p>`}
         ${i.map((s) => {
       const r = e.presets[s], n = r.map((o, a) => `#${o} ${a / r.length * 100}% ${(a + 1) / r.length * 100}%`).join(", ");
-      return c`<div class="preset ${e.active_preset === s ? "active" : ""}">
+      return l`<div class="preset ${e.active_preset === s ? "active" : ""}">
             <div>
-              <div class="name">${s}${e.active_preset === s ? c` <span class="status">· ${this.t("active")}</span>` : p}</div>
+              <div class="name">${s}${e.active_preset === s ? l` <span class="status">· ${this.t("active")}</span>` : p}</div>
               <div class="bar" style="background:linear-gradient(to right, ${n})"></div>
             </div>
             <button ?disabled=${this.busy} @click=${() => this.presetAction("apply", s)}>${this.t("apply")}</button>
-            ${this.confirmDelete === s ? c`<button class="primary" @click=${() => this.presetAction("delete", s)}>${this.t("confirmDelete")}</button>` : c`<button title=${this.t("remove")} @click=${() => this.confirmDelete = s}>✕</button>`}
+            ${this.confirmDelete === s ? l`<button class="primary" @click=${() => this.presetAction("delete", s)}>${this.t("confirmDelete")}</button>` : l`<button title=${this.t("remove")} @click=${() => this.confirmDelete = s}>✕</button>`}
           </div>`;
     })}
         <div class="row">
@@ -1528,13 +1603,92 @@ let f = class extends C {
       </section>
     `;
   }
+  colorBar(e, t) {
+    var r;
+    const i = (this.paintColors ?? ((r = this.strip) == null ? void 0 : r.colors) ?? []).slice(e, t + 1);
+    if (!i.length) return p;
+    const s = i.map((n, o) => `#${n} ${o / i.length * 100}% ${(o + 1) / i.length * 100}%`).join(", ");
+    return l`<div class="bar" style="background:linear-gradient(to right, ${s})"></div>`;
+  }
+  toggleLight(e) {
+    var t;
+    this.selectedLight = this.selectedLight === e ? -1 : e, this.pendingRange = null, (t = this.renderRoot.querySelector("sbs-strip-view")) == null || t.clearRange();
+  }
+  renderLights(e) {
+    const t = this.lightsDraft;
+    if (!t) return p;
+    const i = [
+      ["off", this.t("lightsOff")],
+      ["auto", this.t("lightsAuto")],
+      ["manual", this.t("lightsManual")]
+    ], s = { off: "lightsOffHint", auto: "lightsAutoHint", manual: "lightsManualHint" }, r = (n, o) => l`<span class="status">${this.t("segment")} ${n + 1}–${o + 1}</span>`;
+    return l`
+      <section class="group">
+        <h2>${this.t("lightsTab")}</h2>
+        <p class="hint">${this.t("lightsHint")}</p>
+        <div class="segmented">
+          ${i.map(
+      ([n, o]) => l`<button class=${t.mode === n ? "on" : ""}
+              @click=${() => {
+        this.selectedLight = -1, this.pendingRange = null, this.changeLights({ ...t, mode: n });
+      }}>${o}</button>`
+    )}
+        </div>
+        <p class="hint small">${this.t(s[t.mode])}</p>
+      </section>
+      ${t.mode === "auto" ? l`<section class="group">
+            ${this.dirty ? l`<p class="hint">${this.t("sectionsFromSaved")}</p>` : p}
+            ${e.sections.map(
+      (n, o) => l`<div class="light auto ${o === this.selectedLight ? "selected" : ""}" @click=${() => this.toggleLight(o)}>
+                <div>
+                  <input type="text" placeholder="${this.t("section")} ${o + 1}" .value=${t.names[String(o)] ?? ""}
+                    @click=${(a) => a.stopPropagation()}
+                    @input=${(a) => this.changeLights({ ...t, names: { ...t.names, [String(o)]: a.target.value } })} />
+                  ${this.colorBar(n.start, n.end)}
+                </div>
+                ${r(n.start, n.end)}
+              </div>`
+    )}
+          </section>` : p}
+      ${t.mode === "manual" ? l`<section class="group">
+            ${t.groups.length ? p : l`<p class="hint">${this.t("noLights")}</p>`}
+            ${t.groups.map(
+      (n, o) => l`<div class="light ${o === this.selectedLight ? "selected" : ""}" @click=${() => this.toggleLight(o)}>
+                <div>
+                  <input type="text" placeholder=${this.t("lightName")} .value=${n.name}
+                    @click=${(a) => a.stopPropagation()}
+                    @input=${(a) => this.changeLights({ ...t, groups: t.groups.map((h, c) => c === o ? { ...h, name: a.target.value } : h) })} />
+                  ${this.colorBar(n.start, n.end)}
+                </div>
+                ${r(n.start, n.end)}
+                <button title=${this.t("remove")} @click=${(a) => {
+        a.stopPropagation(), this.selectedLight = -1, this.changeLights({ ...t, groups: t.groups.filter((h, c) => c !== o) });
+      }}>✕</button>
+              </div>`
+    )}
+            <div class="row">
+              ${this.pendingRange ? r(this.pendingRange.from, this.pendingRange.to) : l`<span class="status">${this.t("pickRange")}</span>`}
+            </div>
+            <div class="row">
+              <input type="text" placeholder=${this.t("lightName")} .value=${this.newLightName}
+                @input=${(n) => this.newLightName = n.target.value}
+                @keydown=${(n) => n.key === "Enter" && this.addLight()} />
+              <button ?disabled=${!this.pendingRange || !this.newLightName.trim()} @click=${this.addLight}>+ ${this.t("addLight")}</button>
+            </div>
+          </section>` : p}
+      <div class="row actions">
+        <button class="primary" @click=${this.saveLights} ?disabled=${!this.lightsDirty || this.busy || t.groups.some((n) => !n.name.trim())}>${this.t("save")}</button>
+        <button @click=${() => this.resetLights()} ?disabled=${!this.lightsDirty}>${this.t("discard")}</button>
+      </div>
+    `;
+  }
   renderLayout(e) {
-    return c`
+    return l`
       <section class="group">
         <h2>${this.t("start")}</h2>
         <div class="row">
-          ${Ue.map(
-      ([t, i]) => c`<button class=${e.start_direction === t ? "on" : ""} @click=${() => this.change({ ...e, start_direction: t })}>${i}</button>`
+          ${Be.map(
+      ([t, i]) => l`<button class=${e.start_direction === t ? "on" : ""} @click=${() => this.change({ ...e, start_direction: t })}>${i}</button>`
     )}
         </div>
       </section>
@@ -1543,7 +1697,7 @@ let f = class extends C {
         ${this.renderCorners(e)}
         <div class="row">
           <button @click=${() => {
-      const t = fe(e);
+      const t = me(e);
       t && this.change(t);
     }}>+ ${this.t("addCorner")}</button>
         </div>
@@ -1564,7 +1718,7 @@ let f = class extends C {
     `;
   }
 };
-f.styles = Y`
+g.styles = Y`
     :host { display: block; background: var(--primary-background-color); color: var(--primary-text-color); min-height: 100vh; }
     .toolbar { display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 12px; background: var(--app-header-background-color, var(--primary-color)); color: var(--app-header-text-color, #fff); font-size: 20px; }
     .content { padding: 16px; max-width: 1100px; margin: 0 auto; display: grid; gap: 16px; }
@@ -1588,6 +1742,10 @@ f.styles = Y`
     .swatch.current { display: inline-block; width: 36px; height: 36px; border: 1px solid var(--divider-color, #ccc); box-sizing: border-box; }
     input[type="text"] { font: inherit; flex: 1; min-width: 0; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--divider-color, #ccc); background: var(--card-background-color, #fff); color: inherit; }
     .preset { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px; padding: 6px 4px; }
+    .light { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px; padding: 6px 4px; border-radius: 8px; cursor: pointer; }
+    .light.auto { grid-template-columns: 1fr auto; }
+    .light.selected { background: var(--secondary-background-color, #0001); }
+    .light .bar { height: 8px; border-radius: 4px; margin-top: 4px; }
     .preset .bar { height: 10px; border-radius: 5px; margin-top: 4px; }
     .preset.active .name { font-weight: 600; }
     .group { border: 1px solid var(--divider-color, #0002); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; display: grid; gap: 8px; }
@@ -1627,60 +1785,75 @@ f.styles = Y`
       .group { padding: 10px 12px; }
     }
   `;
-m([
-  b({ attribute: !1 })
-], f.prototype, "hass", 2);
-m([
-  b({ type: Boolean })
-], f.prototype, "narrow", 2);
-m([
+f([
+  $({ attribute: !1 })
+], g.prototype, "hass", 2);
+f([
+  $({ type: Boolean })
+], g.prototype, "narrow", 2);
+f([
   u()
-], f.prototype, "strips", 2);
-m([
+], g.prototype, "strips", 2);
+f([
   u()
-], f.prototype, "selectedId", 2);
-m([
+], g.prototype, "selectedId", 2);
+f([
   u()
-], f.prototype, "draft", 2);
-m([
+], g.prototype, "draft", 2);
+f([
   u()
-], f.prototype, "dirty", 2);
-m([
+], g.prototype, "dirty", 2);
+f([
   u()
-], f.prototype, "selectedCorner", 2);
-m([
+], g.prototype, "selectedCorner", 2);
+f([
   u()
-], f.prototype, "calibrating", 2);
-m([
+], g.prototype, "calibrating", 2);
+f([
   u()
-], f.prototype, "busy", 2);
-m([
+], g.prototype, "busy", 2);
+f([
   u()
-], f.prototype, "message", 2);
-m([
+], g.prototype, "message", 2);
+f([
   u()
-], f.prototype, "mode", 2);
-m([
+], g.prototype, "mode", 2);
+f([
   u()
-], f.prototype, "paintColors", 2);
-m([
+], g.prototype, "paintColors", 2);
+f([
   u()
-], f.prototype, "brush", 2);
-m([
+], g.prototype, "brush", 2);
+f([
   u()
-], f.prototype, "presetName", 2);
-m([
+], g.prototype, "presetName", 2);
+f([
   u()
-], f.prototype, "confirmDelete", 2);
-m([
+], g.prototype, "confirmDelete", 2);
+f([
   u()
-], f.prototype, "previewColors", 2);
-m([
+], g.prototype, "previewColors", 2);
+f([
   u()
-], f.prototype, "tool", 2);
-f = m([
+], g.prototype, "tool", 2);
+f([
+  u()
+], g.prototype, "lightsDraft", 2);
+f([
+  u()
+], g.prototype, "lightsDirty", 2);
+f([
+  u()
+], g.prototype, "selectedLight", 2);
+f([
+  u()
+], g.prototype, "pendingRange", 2);
+f([
+  u()
+], g.prototype, "newLightName", 2);
+g = f([
   Z("switchbot-segments-panel")
-], f);
+], g);
 export {
-  f as SwitchbotSegmentsPanel
+  g as SwitchbotSegmentsPanel
 };

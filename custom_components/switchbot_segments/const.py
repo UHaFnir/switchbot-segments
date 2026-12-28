@@ -35,7 +35,7 @@ DEFAULT_OPTIONS = {
 # `sensor_type`-Werte der Core-Integration (SupportedModels), fuer die es Segmente gibt.
 SUPPORTED_SENSOR_TYPES = ("rgbic_neon_rope_light", "rgbic_neon_wire_rope_light")
 
-PLATFORMS: list[Platform] = [Platform.SELECT]
+PLATFORMS: list[Platform] = [Platform.LIGHT, Platform.SELECT]
 
 # Snapshot, den die Kalibrier-Vorschau vor dem ersten Umfaerben anlegt -- ueberlebt
 # auch einen HA-Neustart mitten in der Vorschau (Service `restore`).
@@ -49,6 +49,11 @@ DEFAULT_SEGMENT_COUNT = 60
 def signal_colors_updated(entry_id: str) -> str:
     """Dispatcher-Signal: Farbstand eines Strips hat sich geaendert."""
     return f"{DOMAIN}_colors_updated_{entry_id}"
+
+
+def signal_groups_updated(entry_id: str) -> str:
+    """Dispatcher-Signal: Leuchten-Einstellung oder Layout hat sich geaendert."""
+    return f"{DOMAIN}_groups_updated_{entry_id}"
 
 
 def signal_presets_updated(entry_id: str) -> str:

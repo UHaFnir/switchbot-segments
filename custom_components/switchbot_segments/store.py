@@ -10,6 +10,7 @@ from homeassistant.helpers.storage import Store
 
 from . import protocol as p
 from .const import DOMAIN
+from .groups import LightsConfig
 from .layout import Layout
 
 STORAGE_VERSION = 1
@@ -26,12 +27,17 @@ class StripStore:
         self.layout: Layout | None = None
         self.presets: dict[str, list[str]] = {}
         self.snapshots: dict[str, dict[str, Any]] = {}
+        self.lights = LightsConfig()
+        # Je Leuchte (Group.key): gemerktes Muster `base` und `brightness` beim Ausschalten.
+        self.light_memory: dict[str, dict[str, Any]] = {}
 
     async def async_load(self) -> None:
         data = await self._store.async_load() or {}
         self.layout = Layout.from_dict(data["layout"]) if data.get("layout") else None
         self.presets = data.get("presets", {})
         self.snapshots = data.get("snapshots", {})
+        self.lights = LightsConfig.from_dict(data.get("lights"))
+        self.light_memory = data.get("light_memory", {})
 
     async def _async_save(self) -> None:
         await self._store.async_save(
@@ -39,12 +45,27 @@ class StripStore:
                 "layout": self.layout.as_dict() if self.layout else None,
                 "presets": self.presets,
                 "snapshots": self.snapshots,
+                "lights": self.lights.as_dict(),
+                "light_memory": self.light_memory,
             }
         )
 
     async def async_set_layout(self, layout: Layout) -> None:
         layout.validate()
         self.layout = layout
+        await self._async_save()
+
+    async def async_set_lights(self, lights: LightsConfig) -> None:
+        self.lights = lights
+        await self._async_save()
+
+    async def async_set_light_memory(
+        self, key: str, base: list[p.RGB], brightness: int
+    ) -> None:
+        self.light_memory[key] = {
+            "base": [p.rgb_to_hex(c) for c in base],
+            "brightness": brightness,
+        }
         await self._async_save()
 
     async def async_save_preset(self, name: str, colors: list[p.RGB]) -> None:

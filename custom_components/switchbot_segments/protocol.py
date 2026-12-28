@@ -25,6 +25,7 @@ COLORS_PER_READ = 5
 
 MODE_SEGMENTED = 1
 MODE_RGB = 2
+MODE_MASK = 0x0F
 
 
 class ProtocolError(Exception):
@@ -70,7 +71,7 @@ def parse_status(response: bytes | None) -> StripStatus:
         is_on=bool(data[1] & 0x80),
         brightness=data[2],
         rgb=(data[3], data[4], data[5]),
-        mode=data[10],
+        mode=data[10] & MODE_MASK,
         segment_count=data[11],
     )
 
@@ -122,7 +123,7 @@ def set_segments_frames(color: RGB, indices: Iterable[int]) -> list[str]:
 
 
 def plan_frames(
-    target: Sequence[RGB], current: Sequence[RGB] | None = None
+    target: Sequence[RGB], current: Sequence[RGB | None] | None = None
 ) -> list[str]:
     """Minimale Frame-Liste, um von `current` zu `target` zu kommen.
 
@@ -143,7 +144,7 @@ def plan_frames(
 
 def plan_wipe_frames(
     target: Sequence[RGB],
-    current: Sequence[RGB],
+    current: Sequence[RGB | None],
     per_frame: int = 2,
     reverse: bool = False,
 ) -> list[str]:

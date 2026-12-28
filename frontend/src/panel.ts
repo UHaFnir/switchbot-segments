@@ -20,7 +20,7 @@ const DIRECTIONS: [Direction, string][] = [
 const PREVIEW_DEBOUNCE_MS = 250;
 const MAX_SWATCHES = 12;
 
-type Mode = "layout" | "paint";
+type Mode = "layout" | "paint" | "lights";
 
 @customElement("switchbot-segments-panel")
 export class SwitchbotSegmentsPanel extends LitElement {
@@ -43,6 +43,14 @@ export class SwitchbotSegmentsPanel extends LitElement {
   /** Vorlagen-Vorschau: nur im Panel, am Strip aendert sich nichts. */
   @state() private previewColors: string[] | null = null;
   @state() private tool: "brush" | "range" = "brush";
+  /** Leuchten-Einstellung in Bearbeitung; gespeichert wird erst per Button. */
+  @state() private lightsDraft: api.LightsConfig | null = null;
+  @state() private lightsDirty = false;
+  /** Ausgewaehlte Zeile im Leuchten-Tab (Abschnitt bzw. manuelle Gruppe), -1 = keine. */
+  @state() private selectedLight = -1;
+  /** Im Strip gewaehlter Bereich fuer eine neue manuelle Leuchte. */
+  @state() private pendingRange: RangeDetail | null = null;
+  @state() private newLightName = "";
   private previewRequest = 0;
 
   private stopPreview: (() => Promise<void>) | null = null;
@@ -108,16 +116,27 @@ export class SwitchbotSegmentsPanel extends LitElement {
     this.paintColors = this.strip?.colors ? [...this.strip.colors] : null;
     this.confirmDelete = "";
     this.previewColors = null;
-    if (this.mode === "paint") void this.ensureColors();
+    this.resetLights();
+    if (this.mode !== "layout") void this.ensureColors();
+  }
+
+  private resetLights() {
+    this.lightsDraft = this.strip ? structuredClone(this.strip.lights) : null;
+    this.lightsDirty = false;
+    this.selectedLight = -1;
+    this.pendingRange = null;
   }
 
   private async setMode(mode: Mode) {
     if (mode === this.mode) return;
-    if (mode === "paint") await this.endCalibration();
-    else await this.flushPaint();
+    if (mode !== "layout") await this.endCalibration();
+    if (mode !== "paint") await this.flushPaint();
     this.previewColors = null;
+    this.selectedLight = -1;
+    this.pendingRange = null;
+    this.renderRoot.querySelector("sbs-strip-view")?.clearRange();
     this.mode = mode;
-    if (mode === "paint") await this.ensureColors();
+    if (mode !== "layout") await this.ensureColors();
   }
 
   /** Malen braucht den echten Farbstand -- notfalls vom Strip lesen. */
@@ -140,7 +159,7 @@ export class SwitchbotSegmentsPanel extends LitElement {
   private strokeBase: string[] | null = null;
 
   private cancelStroke() {
-    if (this.strokeBase) this.setPaintColors(this.strokeBase);
+    if (this.strokeBase) this.setPaintColors(this.strokeBase, false);
     this.strokeBase = null;
   }
 
@@ -157,8 +176,12 @@ export class SwitchbotSegmentsPanel extends LitElement {
     this.setPaintColors(this.paintColors.map((c, i) => (i >= from && i <= to ? this.brush : c)));
   }
 
-  private setPaintColors(colors: string[]) {
+  /** Auch unveraenderte Farben senden -- der Strip kann gerade aus oder einfarbig sein. */
+  private paintForced = false;
+
+  private setPaintColors(colors: string[], force = true) {
     this.paintColors = colors;
+    this.paintForced = force;
     window.clearTimeout(this.paintTimer);
     this.paintTimer = window.setTimeout(() => this.sendPaint(), this.liveDelay);
   }
@@ -169,7 +192,9 @@ export class SwitchbotSegmentsPanel extends LitElement {
     this.paintRunning = this.paintRunning.then(async () => {
       const colors = this.paintColors;
       const strip = this.strip;
-      if (!colors || !strip || colors.join() === strip.colors?.join()) return;
+      const forced = this.paintForced;
+      this.paintForced = false;
+      if (!colors || !strip || (!forced && colors.join() === strip.colors?.join())) return;
       const ok = await this.run(() => api.applyColors(this.hass, strip.entry_id, colors));
       if (ok) {
         this.strips = this.strips.map((s) =>
@@ -294,6 +319,56 @@ export class SwitchbotSegmentsPanel extends LitElement {
     if (info) this.replaceStrip(info);
   }
 
+  private changeLights(lights: api.LightsConfig) {
+    this.lightsDraft = lights;
+    this.lightsDirty = true;
+  }
+
+  /** Bereich aus dem Strip: ausgewaehlte manuelle Leuchte bekommt ihn, sonst neue Leuchte vormerken. */
+  private pickLightRange(range: RangeDetail) {
+    const draft = this.lightsDraft;
+    if (!draft || draft.mode !== "manual") return;
+    if (this.selectedLight >= 0 && draft.groups[this.selectedLight]) {
+      this.changeLights({
+        ...draft,
+        groups: draft.groups.map((g, i) => (i === this.selectedLight ? { ...g, start: range.from, end: range.to } : g)),
+      });
+      return;
+    }
+    this.pendingRange = range;
+  }
+
+  private addLight() {
+    const draft = this.lightsDraft;
+    const range = this.pendingRange;
+    const name = this.newLightName.trim();
+    if (!draft || !range || !name) return;
+    this.changeLights({ ...draft, groups: [...draft.groups, { name, start: range.from, end: range.to }] });
+    this.pendingRange = null;
+    this.newLightName = "";
+  }
+
+  private async saveLights() {
+    const draft = this.lightsDraft;
+    if (!draft) return;
+    const info = await this.run(() => api.saveLights(this.hass, this.selectedId, draft));
+    if (!info) return;
+    this.replaceStrip(info);
+    this.resetLights();
+    this.message = this.t("saved");
+  }
+
+  /** Markierung im Strip: ausgewaehlte Leuchte oder vorgemerkter Bereich. */
+  private get lightHighlight(): { from: number; to: number } | null {
+    const draft = this.lightsDraft;
+    if (this.mode !== "lights" || !draft || !this.strip) return null;
+    if (this.selectedLight >= 0) {
+      const r = draft.mode === "auto" ? this.strip.sections[this.selectedLight] : draft.groups[this.selectedLight];
+      if (r) return { from: r.start, to: r.end };
+    }
+    return this.pendingRange;
+  }
+
   static styles = css`
     :host { display: block; background: var(--primary-background-color); color: var(--primary-text-color); min-height: 100vh; }
     .toolbar { display: flex; align-items: center; gap: 8px; height: 56px; padding: 0 12px; background: var(--app-header-background-color, var(--primary-color)); color: var(--app-header-text-color, #fff); font-size: 20px; }
@@ -318,6 +393,10 @@ export class SwitchbotSegmentsPanel extends LitElement {
     .swatch.current { display: inline-block; width: 36px; height: 36px; border: 1px solid var(--divider-color, #ccc); box-sizing: border-box; }
     input[type="text"] { font: inherit; flex: 1; min-width: 0; padding: 6px 8px; border-radius: 8px; border: 1px solid var(--divider-color, #ccc); background: var(--card-background-color, #fff); color: inherit; }
     .preset { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px; padding: 6px 4px; }
+    .light { display: grid; grid-template-columns: 1fr auto auto; align-items: center; gap: 8px; padding: 6px 4px; border-radius: 8px; cursor: pointer; }
+    .light.auto { grid-template-columns: 1fr auto; }
+    .light.selected { background: var(--secondary-background-color, #0001); }
+    .light .bar { height: 8px; border-radius: 4px; margin-top: 4px; }
     .preset .bar { height: 10px; border-radius: 5px; margin-top: 4px; }
     .preset.active .name { font-weight: 600; }
     .group { border: 1px solid var(--divider-color, #0002); border-radius: 12px; padding: 12px 14px; margin-bottom: 12px; display: grid; gap: 8px; }
@@ -403,11 +482,12 @@ export class SwitchbotSegmentsPanel extends LitElement {
                 <sbs-strip-view
                   class=${this.previewColors ? "previewing" : ""}
                   .layout=${draft}
-                  .colors=${this.previewColors ?? (this.mode === "paint" ? this.paintColors : this.calibrating ? calibrationColors(draft) : strip.colors)}
+                  .colors=${this.previewColors ?? (this.mode !== "layout" ? this.paintColors ?? strip.colors : this.calibrating ? calibrationColors(draft) : strip.colors)}
                   .selected=${this.selectedCorner}
-                  .mode=${this.previewColors ? "view" : this.mode}
-                  .tool=${this.tool}
-                  @segment-range=${(e: CustomEvent<RangeDetail>) => this.paintRange(e.detail)}
+                  .mode=${this.previewColors ? "view" : this.mode === "lights" ? (this.lightsDraft?.mode === "manual" ? "paint" : "view") : this.mode}
+                  .tool=${this.mode === "lights" ? "range" : this.tool}
+                  .highlight=${this.lightHighlight}
+                  @segment-range=${(e: CustomEvent<RangeDetail>) => (this.mode === "lights" ? this.pickLightRange(e.detail) : this.paintRange(e.detail))}
                   @paint-end=${() => (this.strokeBase = null)}
                   @paint-cancel=${this.cancelStroke}
                   @segment-paint=${(e: CustomEvent<number>) => this.paint(e.detail)}
@@ -432,8 +512,9 @@ export class SwitchbotSegmentsPanel extends LitElement {
                 <div class="tabs">
                   <button class=${this.mode === "paint" ? "on" : ""} @click=${() => this.setMode("paint")}>${this.t("paintTab")}</button>
                   <button class=${this.mode === "layout" ? "on" : ""} @click=${() => this.setMode("layout")}>${this.t("layoutTab")}</button>
+                  <button class=${this.mode === "lights" ? "on" : ""} @click=${() => this.setMode("lights")}>${this.t("lightsTab")}</button>
                 </div>
-                ${this.mode === "paint" ? this.renderPaint(strip) : this.renderLayout(draft)}
+                ${this.mode === "paint" ? this.renderPaint(strip) : this.mode === "lights" ? this.renderLights(strip) : this.renderLayout(draft)}
               </div>
             `}
       </div>
@@ -503,6 +584,90 @@ export class SwitchbotSegmentsPanel extends LitElement {
           @template-apply=${(e: CustomEvent<TemplateRequest>) => this.applyTemplate(e.detail)}
         ></sbs-template-picker>
       </section>
+    `;
+  }
+
+  private colorBar(from: number, to: number) {
+    const colors = (this.paintColors ?? this.strip?.colors ?? []).slice(from, to + 1);
+    if (!colors.length) return nothing;
+    const stops = colors.map((c, i) => `#${c} ${(i / colors.length) * 100}% ${((i + 1) / colors.length) * 100}%`).join(", ");
+    return html`<div class="bar" style="background:linear-gradient(to right, ${stops})"></div>`;
+  }
+
+  private toggleLight(index: number) {
+    this.selectedLight = this.selectedLight === index ? -1 : index;
+    this.pendingRange = null;
+    this.renderRoot.querySelector("sbs-strip-view")?.clearRange();
+  }
+
+  private renderLights(strip: api.StripInfo) {
+    const draft = this.lightsDraft;
+    if (!draft) return nothing;
+    const modes: [api.LightsMode, string][] = [
+      ["off", this.t("lightsOff")],
+      ["auto", this.t("lightsAuto")],
+      ["manual", this.t("lightsManual")],
+    ];
+    const hint = { off: "lightsOffHint", auto: "lightsAutoHint", manual: "lightsManualHint" } as const;
+    const range = (from: number, to: number) => html`<span class="status">${this.t("segment")} ${from + 1}–${to + 1}</span>`;
+    return html`
+      <section class="group">
+        <h2>${this.t("lightsTab")}</h2>
+        <p class="hint">${this.t("lightsHint")}</p>
+        <div class="segmented">
+          ${modes.map(
+            ([mode, label]) => html`<button class=${draft.mode === mode ? "on" : ""}
+              @click=${() => { this.selectedLight = -1; this.pendingRange = null; this.changeLights({ ...draft, mode }); }}>${label}</button>`,
+          )}
+        </div>
+        <p class="hint small">${this.t(hint[draft.mode])}</p>
+      </section>
+      ${draft.mode === "auto"
+        ? html`<section class="group">
+            ${this.dirty ? html`<p class="hint">${this.t("sectionsFromSaved")}</p>` : nothing}
+            ${strip.sections.map(
+              (s, i) => html`<div class="light auto ${i === this.selectedLight ? "selected" : ""}" @click=${() => this.toggleLight(i)}>
+                <div>
+                  <input type="text" placeholder="${this.t("section")} ${i + 1}" .value=${draft.names[String(i)] ?? ""}
+                    @click=${(e: Event) => e.stopPropagation()}
+                    @input=${(e: Event) => this.changeLights({ ...draft, names: { ...draft.names, [String(i)]: (e.target as HTMLInputElement).value } })} />
+                  ${this.colorBar(s.start, s.end)}
+                </div>
+                ${range(s.start, s.end)}
+              </div>`,
+            )}
+          </section>`
+        : nothing}
+      ${draft.mode === "manual"
+        ? html`<section class="group">
+            ${draft.groups.length ? nothing : html`<p class="hint">${this.t("noLights")}</p>`}
+            ${draft.groups.map(
+              (g, i) => html`<div class="light ${i === this.selectedLight ? "selected" : ""}" @click=${() => this.toggleLight(i)}>
+                <div>
+                  <input type="text" placeholder=${this.t("lightName")} .value=${g.name}
+                    @click=${(e: Event) => e.stopPropagation()}
+                    @input=${(e: Event) => this.changeLights({ ...draft, groups: draft.groups.map((x, j) => (j === i ? { ...x, name: (e.target as HTMLInputElement).value } : x)) })} />
+                  ${this.colorBar(g.start, g.end)}
+                </div>
+                ${range(g.start, g.end)}
+                <button title=${this.t("remove")} @click=${(e: Event) => { e.stopPropagation(); this.selectedLight = -1; this.changeLights({ ...draft, groups: draft.groups.filter((_, j) => j !== i) }); }}>✕</button>
+              </div>`,
+            )}
+            <div class="row">
+              ${this.pendingRange ? range(this.pendingRange.from, this.pendingRange.to) : html`<span class="status">${this.t("pickRange")}</span>`}
+            </div>
+            <div class="row">
+              <input type="text" placeholder=${this.t("lightName")} .value=${this.newLightName}
+                @input=${(e: Event) => (this.newLightName = (e.target as HTMLInputElement).value)}
+                @keydown=${(e: KeyboardEvent) => e.key === "Enter" && this.addLight()} />
+              <button ?disabled=${!this.pendingRange || !this.newLightName.trim()} @click=${this.addLight}>+ ${this.t("addLight")}</button>
+            </div>
+          </section>`
+        : nothing}
+      <div class="row actions">
+        <button class="primary" @click=${this.saveLights} ?disabled=${!this.lightsDirty || this.busy || draft.groups.some((g) => !g.name.trim())}>${this.t("save")}</button>
+        <button @click=${() => this.resetLights()} ?disabled=${!this.lightsDirty}>${this.t("discard")}</button>
+      </div>
     `;
   }
 

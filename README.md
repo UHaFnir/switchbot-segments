@@ -19,7 +19,10 @@ Bluetooth connection, so on/off, brightness and the single-colour mode stay wher
     with a preview in the panel before anything is sent to the strip.
   - Works on phones: large touch targets, pinch to zoom and two-finger pan in the strip view.
 - **Preset select entity** per strip — pick a preset from dashboards and automations.
+- **Section lights:** optional light entities for parts of the strip — one per section between the corners, or
+  your own ranges. Set them up in the panel. Each has its own colour and brightness and remembers its pattern.
 - **Services** for automations (see below).
+- **WebSocket API** for your own dashboard: live state and colour commands, see [`docs/API.md`](docs/API.md).
 - **Wipe transition** for large changes: the new colours run along the strip instead of arriving in random
   chunks. Configurable in the integration options.
 
@@ -52,6 +55,14 @@ All services take a `strip` (the SwitchBot Segments config entry).
 | `switchbot_segments.apply_preset` | Apply a preset saved in the panel, by `name` |
 | `switchbot_segments.snapshot` | Read the current colours from the strip and keep them under `name` |
 | `switchbot_segments.restore` | Send a snapshot back to the strip (only the segments that differ) |
+
+## On/off, single colour and effects
+
+Section lights and the preset select follow what the strip really shows. Strip off: all sections are off. Whole
+strip in one colour: the sections show that colour and no preset is active.
+
+Choosing a preset or switching on a section turns the strip on. If the strip was off, only that section lights up;
+the others keep their pattern for later. Switching off a section never turns the strip on.
 
 ## Options
 
